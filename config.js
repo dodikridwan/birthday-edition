@@ -19,12 +19,12 @@ window.BIRTHDAY_CONFIG = {
   audio: {
     trackA: {
       // Contoh: "assets/music/song1.mp3"
-      src: "song1.mp3",
+      src: "assets/music/song1.mp3",
       title: "Untuk Hari Lahirmu",
     },
     trackB: {
       // Contoh: "assets/music/song2.mp3"
-      src: "song2.mp3",
+      src: "assets/music/song2.mp3",
       title: "Harapan Baru",
     },
     fallbackSynth: true,
