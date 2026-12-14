@@ -292,6 +292,7 @@
       setOverheadMode(lampIsLit ? "lit" : "off");
       syncLampCopy();
       startCordPhysics();
+      audio.preloadTrack("A");
     } else if (name === "vinyl") {
       setAllBulbsLit(true);
       setAmbient("warm");
@@ -308,6 +309,7 @@
       setAmbient("candle");
       setOverheadMode("retracted");
       resetCakeRitual();
+      audio.preloadTrack("B");
     } else if (name === "peak") {
       setAllBulbsLit(true);
       setAmbient("warm");
@@ -484,8 +486,8 @@
       triggerHaptic([16, 32, 24]);
 
       audio.ensureContext();
-      audio.checkCustomFile("A");
-      audio.checkCustomFile("B");
+      audio.preloadTrack("A");
+      audio.preloadTrack("B");
 
       setTimeout(() => {
         pinBuffer = "";
@@ -1023,7 +1025,7 @@
     }
     if (wasPlayingBeforeVideo) {
       wasPlayingBeforeVideo = false;
-      audio.startMusic(900).then(syncAudioPill);
+      audio.setDuck(1, 650);
     }
   }
 
@@ -1043,24 +1045,160 @@
       slideMediaBox.classList.toggle("is-video-active", isVideo);
 
       if (isVideo) {
+        const formatSec = (sec) => {
+          if (!Number.isFinite(sec) || sec < 0) return "0:00";
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return `${m}:${String(s).padStart(2, "0")}`;
+        };
+
+        const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+        const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>';
+        const volOnIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.32a3.5 3.5 0 0 0 2-3.16zm-2-7.45v2.06a6 6 0 0 1 0 10.78v2.06a8 8 0 0 0 0-14.9z"/></svg>';
+        const volOffIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.59 3 2.7 2.7-1.41 1.41L15.17 13.4l-2.7 2.7-1.42-1.41 2.71-2.7-2.71-2.7 1.42-1.42 2.7 2.71 2.71-2.71 1.41 1.42z"/></svg>';
+
+        const shell = document.createElement("div");
+        shell.className = "custom-video-shell";
+        shell.addEventListener("contextmenu", (e) => e.preventDefault());
+        shell.addEventListener("dragstart", (e) => e.preventDefault());
+
         const video = document.createElement("video");
         video.src = item.src;
         if (item.poster) video.poster = item.poster;
-        video.controls = true;
+        video.controls = false;
+        video.setAttribute("controlsList", "nodownload noplaybackrate");
+        video.disablePictureInPicture = true;
         video.playsInline = true;
+        video.setAttribute("webkit-playsinline", "");
         video.preload = "metadata";
+        video.volume = 0.75;
+
+        const tapShield = document.createElement("div");
+        tapShield.className = "custom-video-tap-shield";
+        tapShield.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        const centerPlay = document.createElement("button");
+        centerPlay.type = "button";
+        centerPlay.className = "custom-video-center-play";
+        centerPlay.setAttribute("aria-label", "Putar video");
+        centerPlay.innerHTML = playIcon;
+
+        const bar = document.createElement("div");
+        bar.className = "custom-video-bar";
+        bar.addEventListener("click", (e) => e.stopPropagation());
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "cv-btn";
+        playBtn.setAttribute("aria-label", "Putar video");
+        playBtn.innerHTML = playIcon;
+
+        const timeLabel = document.createElement("span");
+        timeLabel.className = "cv-time";
+        timeLabel.textContent = "0:00 / 0:00";
+
+        const seek = document.createElement("input");
+        seek.type = "range";
+        seek.className = "cv-seek";
+        seek.min = "0";
+        seek.max = "100";
+        seek.step = "0.1";
+        seek.value = "0";
+        seek.setAttribute("aria-label", "Progres video");
+
+        const muteBtn = document.createElement("button");
+        muteBtn.type = "button";
+        muteBtn.className = "cv-btn";
+        muteBtn.setAttribute("aria-label", "Matikan suara video");
+        muteBtn.innerHTML = volOnIcon;
+
+        bar.append(playBtn, timeLabel, seek, muteBtn);
+        shell.append(video, tapShield, centerPlay, bar);
+
+        const syncVideoDuck = () => {
+          if (!video.paused && !video.ended && !video.muted && video.volume > 0) {
+            if (audio.isPlaying) {
+              wasPlayingBeforeVideo = true;
+              audio.setDuck(0.35, 450);
+            }
+          } else if (wasPlayingBeforeVideo) {
+            wasPlayingBeforeVideo = false;
+            audio.setDuck(1, 650);
+          }
+        };
+
+        const syncControlsUI = () => {
+          const playing = !video.paused && !video.ended;
+          shell.classList.toggle("is-playing", playing);
+          playBtn.innerHTML = playing ? pauseIcon : playIcon;
+          playBtn.setAttribute("aria-label", playing ? "Jeda video" : "Putar video");
+          muteBtn.innerHTML = video.muted || video.volume === 0 ? volOffIcon : volOnIcon;
+          muteBtn.setAttribute("aria-label", video.muted ? "Nyalakan suara video" : "Matikan suara video");
+        };
+
+        const togglePlay = () => {
+          if (video.paused || video.ended) {
+            video.volume = 0.75;
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        };
+
+        tapShield.addEventListener("click", togglePlay);
+        centerPlay.addEventListener("click", (e) => {
+          e.stopPropagation();
+          togglePlay();
+        });
+        playBtn.addEventListener("click", togglePlay);
+
+        muteBtn.addEventListener("click", () => {
+          video.muted = !video.muted;
+          if (!video.muted && video.volume === 0) video.volume = 0.75;
+          syncControlsUI();
+          syncVideoDuck();
+        });
+
+        let isSeeking = false;
+        seek.addEventListener("input", () => {
+          isSeeking = true;
+          if (Number.isFinite(video.duration) && video.duration > 0) {
+            const targetTime = (Number(seek.value) / 100) * video.duration;
+            video.currentTime = targetTime;
+            timeLabel.textContent = `${formatSec(targetTime)} / ${formatSec(video.duration)}`;
+          }
+        });
+        seek.addEventListener("change", () => {
+          isSeeking = false;
+        });
+
+        const updateTime = () => {
+          const dur = Number.isFinite(video.duration) ? video.duration : 0;
+          const cur = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+          timeLabel.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
+          if (!isSeeking && dur > 0) {
+            seek.value = String((cur / dur) * 100);
+          }
+        };
+
+        video.addEventListener("loadedmetadata", updateTime);
+        video.addEventListener("timeupdate", updateTime);
 
         video.addEventListener("play", () => {
           triggerAnalogGlitch();
-          if (audio.isPlaying && !video.muted) {
-            wasPlayingBeforeVideo = true;
-            audio.fadeOutMusic(400, syncAudioPill);
-          }
+          syncControlsUI();
+          syncVideoDuck();
         });
+        video.addEventListener("volumechange", () => {
+          syncControlsUI();
+          syncVideoDuck();
+        });
+
         const restoreMusic = () => {
+          syncControlsUI();
           if (wasPlayingBeforeVideo) {
             wasPlayingBeforeVideo = false;
-            audio.startMusic(900).then(syncAudioPill);
+            audio.setDuck(1, 650);
           }
         };
         video.addEventListener("pause", restoreMusic);
@@ -1070,7 +1208,7 @@
           slideMediaStage.innerHTML = `<div class="slide-media-fallback"><span>Video belum tersedia (${item.src})</span></div>`;
         });
 
-        slideMediaStage.appendChild(video);
+        slideMediaStage.appendChild(shell);
       } else {
         const img = document.createElement("img");
         img.src = item.src;

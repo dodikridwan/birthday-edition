@@ -6,12 +6,22 @@ class BirthdayAudio {
         title: (config.trackA && config.trackA.title) || config.trackTitle || "Lagu A",
         available: null,
         el: null,
+        buffer: null,
+        loadPromise: null,
+        sourceNode: null,
+        startedAt: 0,
+        pauseOffset: 0,
       },
       B: {
         src: (config.trackB && config.trackB.src) || "",
         title: (config.trackB && config.trackB.title) || "Lagu B",
         available: null,
         el: null,
+        buffer: null,
+        loadPromise: null,
+        sourceNode: null,
+        startedAt: 0,
+        pauseOffset: 0,
       },
     };
     this.activeTrackKey = "A";
@@ -44,6 +54,10 @@ class BirthdayAudio {
     }
     this.activeTrackKey = trackKey;
     this.duckRatio = 1;
+    const nextTrack = this.tracks[trackKey];
+    if (nextTrack) {
+      nextTrack.pauseOffset = 0;
+    }
   }
 
   getEffectiveVolume() {
@@ -109,22 +123,97 @@ class BirthdayAudio {
     this.isFadingOut = false;
   }
 
-  async checkCustomFile(trackKey = this.activeTrackKey) {
+  decodeAudioBuffer(ctx, arrayBuffer) {
+    return new Promise((resolve, reject) => {
+      const copy = arrayBuffer.slice(0);
+      const maybePromise = ctx.decodeAudioData(copy, resolve, reject);
+      if (maybePromise && typeof maybePromise.then === "function") {
+        maybePromise.then(resolve, reject);
+      }
+    });
+  }
+
+  async preloadTrack(trackKey = this.activeTrackKey) {
     const track = this.tracks[trackKey];
     if (!track || !track.src) {
       if (track) track.available = false;
-      return false;
+      return null;
     }
-    if (track.available !== null) return track.available;
+    if (track.buffer) return track.buffer;
+    if (track.loadPromise) return track.loadPromise;
 
-    try {
-      const res = await fetch(track.src, { method: "HEAD" });
-      const contentType = (res.headers.get("content-type") || "").toLowerCase();
-      track.available = res.ok && !contentType.includes("text/html");
-    } catch (_) {
-      track.available = false;
+    const ctx = this.ensureContext();
+    if (!ctx) return null;
+
+    track.loadPromise = (async () => {
+      try {
+        const res = await fetch(track.src, { cache: "force-cache" });
+        const contentType = (res.headers.get("content-type") || "").toLowerCase();
+        if (!res.ok || contentType.includes("text/html")) {
+          track.available = false;
+          return null;
+        }
+        const arrayBuf = await res.arrayBuffer();
+        const decoded = await this.decodeAudioBuffer(ctx, arrayBuf);
+        track.buffer = decoded;
+        track.available = true;
+        return decoded;
+      } catch (_) {
+        track.available = false;
+        return null;
+      } finally {
+        track.loadPromise = null;
+      }
+    })();
+
+    return track.loadPromise;
+  }
+
+  async checkCustomFile(trackKey = this.activeTrackKey) {
+    const buf = await this.preloadTrack(trackKey);
+    return Boolean(buf);
+  }
+
+  stopBufferSource(track, saveOffset = true) {
+    if (!track || !track.sourceNode) return;
+    if (saveOffset && this.ctx && track.buffer && track.buffer.duration > 0) {
+      const elapsed = Math.max(0, this.ctx.currentTime - track.startedAt);
+      track.pauseOffset = elapsed % track.buffer.duration;
     }
-    return track.available;
+    try {
+      track.sourceNode.stop();
+    } catch (_) {}
+    try {
+      track.sourceNode.disconnect();
+    } catch (_) {}
+    track.sourceNode = null;
+  }
+
+  startBufferLoop(track, fadeDurationMs = 1300) {
+    const ctx = this.ensureContext();
+    if (!ctx || !track || !track.buffer) return false;
+
+    this.stopBufferSource(track, false);
+    this.clearTimers();
+
+    const source = ctx.createBufferSource();
+    source.buffer = track.buffer;
+    source.loop = true;
+    source.connect(this.musicGain);
+
+    const duration = track.buffer.duration || 1;
+    const offset = ((track.pauseOffset || 0) % duration + duration) % duration;
+    const now = ctx.currentTime;
+    const durSec = Math.max(fadeDurationMs / 1000, 0.2);
+
+    this.musicGain.gain.cancelScheduledValues(now);
+    this.musicGain.gain.setValueAtTime(0.0001, now);
+    this.musicGain.gain.linearRampToValueAtTime(Math.max(this.getEffectiveVolume(), 0.0001), now + durSec);
+
+    source.start(now, offset);
+    track.sourceNode = source;
+    track.startedAt = now - offset;
+    return true;
   }
 
   rampElementVolume(el, fromVol, toVol, durationMs, onDone) {
@@ -154,17 +243,26 @@ class BirthdayAudio {
     this.ensureContext();
 
     const track = this.getActiveTrack();
-    const hasMp3 = await this.checkCustomFile(this.activeTrackKey);
-    if (!this.isPlaying) return false;
+    if (track && track.src) {
+      const buffer = await this.preloadTrack(this.activeTrackKey);
+      if (!this.isPlaying) return false;
 
-    if (hasMp3) {
-      if (!track.el) {
-        track.el = new Audio(track.src);
-        track.el.loop = true;
+      if (buffer && this.startBufferLoop(track, fadeDurationMs)) {
+        return true;
       }
-      track.el.volume = 0;
+
+      // Secondary fallback to HTMLAudioElement (e.g. file:// local open where fetch is blocked)
       try {
+        if (!track.el) {
+          track.el = new Audio(track.src);
+          track.el.loop = true;
+        }
+        track.el.volume = 0;
         await track.el.play();
+        if (!this.isPlaying) {
+          track.el.pause();
+          return false;
+        }
         this.rampElementVolume(track.el, 0, this.getEffectiveVolume(), fadeDurationMs);
         return true;
       } catch (_) {
@@ -231,6 +329,7 @@ class BirthdayAudio {
     }
 
     this.fadeFinishTimer = setTimeout(() => {
+      Object.values(this.tracks).forEach((t) => this.stopBufferSource(t, true));
       this.clearTimers();
       this.isPlaying = false;
       this.isFadingOut = false;
@@ -244,6 +343,7 @@ class BirthdayAudio {
     this.isPlaying = false;
 
     Object.values(this.tracks).forEach((t) => {
+      this.stopBufferSource(t, true);
       if (t.el && !t.el.paused) t.el.pause();
     });
 
