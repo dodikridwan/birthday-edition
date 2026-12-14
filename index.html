@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#181615">
+  <title>Khusus Untukmu</title>
+  <meta name="description" content="Sebuah kejutan kecil yang disiapkan khusus untukmu.">
+  <meta property="og:title" content="Khusus Untukmu">
+  <meta property="og:description" content="Sebuah kejutan kecil yang disiapkan khusus untukmu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231c1a18'/%3E%3Cpath d='M16 6 C20 12 20 19 16 23 C12 19 12 12 16 6 Z' fill='%23e8b062'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-ambient="dark">
+
+  <div class="studio-backdrop" aria-hidden="true"></div>
+
+  <main id="stageFrame" class="stage-frame" data-overhead="hidden" aria-live="polite">
+    <!-- Overhead string lights (17 bulbs) -->
+    <div id="overheadCanopy" class="overhead-canopy" aria-hidden="true">
+      <div class="overhead-wash"></div>
+      <svg class="overhead-svg" viewBox="0 0 480 124" preserveAspectRatio="xMidYMin slice">
+        <defs>
+          <linearGradient id="brassCap" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7c603a" />
+            <stop offset="48%" stop-color="#dfc08b" />
+            <stop offset="100%" stop-color="#6e5331" />
+          </linearGradient>
+          <radialGradient id="edisonHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.72" />
+            <stop offset="38%" stop-color="#e8b062" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#e8b062" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="glassLit" cx="50%" cy="46%" r="55%">
+            <stop offset="0%" stop-color="#fff9e8" stop-opacity="0.98" />
+            <stop offset="52%" stop-color="#f2c478" stop-opacity="0.64" />
+            <stop offset="100%" stop-color="#b97b32" stop-opacity="0.24" />
+          </radialGradient>
+        </defs>
+
+        <!-- Rel plafon tipis & dua untaian kabel lampu gantung -->
+        <rect x="0" y="0" width="480" height="2.5" fill="rgba(214,178,124,0.22)" />
+        <path d="M-8 10 Q120 46 240 24 Q360 48 488 10" fill="none" stroke="rgba(86,74,60,0.72)" stroke-width="1.2" />
+        <path d="M-8 24 Q82 64 176 42 Q284 74 388 38 Q440 54 488 22" fill="none" stroke="rgba(78,68,56,0.56)" stroke-width="1" />
+
+        <!-- Untaian 1 (9 lampu mini hangat) -->
+        <g class="edison-bulb" data-bulb="0" style="--sway-delay: 0s">
+          <line x1="22" y1="18" x2="22" y2="32" stroke="#423b34" stroke-width="1" />
+          <circle class="bulb-halo" cx="22" cy="40" r="24" fill="url(#edisonHalo)" />
+          <rect x="19.5" y="31" width="5" height="4.8" rx="1" fill="url(#brassCap)" />
+          <path class="bulb-glass-off" d="M20 35.8 C17.6 39 17.4 43.8 19.6 46.8 C21 48.4 23 48.4 24.4 46.8 C26.6 43.8 26.4 39 24 35.8 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" />
+          <path class="bulb-glass-on" d="M20 35.8 C17.6 39 17.4 43.8 19.6 46.8 C21 48.4 23 48.4 24.4 46.8 C26.6 43.8 26.4 39 24 35.8 Z" fill="url(#glassLit)" stroke="rgba(255,238,200,0.7)" stroke-width="0.7" />
+          <circle class="bulb-filament" cx="22" cy="41.5" r="1.4" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb" data-bulb="1" style="--sway-delay: -1.1s">
+          <line x1="74" y1="29" x2="74" y2="48" stroke="#423b34" stroke-width="1" />
+          <circle class="bulb-halo" cx="74" cy="56" r="26" fill="url(#edisonHalo)" />
+          <rect x="71.5" y="47" width="5" height="5" rx="1" fill="url(#brassCap)" />
+          <path class="bulb-glass-off" d="M72 52 C69.4 55.4 69.2 60.4 71.5 63.4 C72.9 65 75.1 65 76.5 63.4 C78.8 60.4 78.6 55.4 76 52 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" />
+          <path class="bulb-glass-on" d="M72 52 C69.4 55.4 69.2 60.4 71.5 63.4 C72.9 65 75.1 65 76.5 63.4 C78.8 60.4 78.6 55.4 76 52 Z" fill="url(#glassLit)" stroke="rgba(255,238,200,0.72)" stroke-width="0.7" />
+          <circle class="bulb-filament" cx="74" cy="58" r="1.5" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb" data-bulb="2" style="--sway-delay: -2.3s">
+          <line x1="128" y1="34" x2="128" y2="54" stroke="#423b34" stroke-width="1" />
+          <circle class="bulb-halo" cx="128" cy="63" r="28" fill="url(#edisonHalo)" />
+          <rect x="125.2" y="53" width="5.6" height="5.2" rx="1" fill="url(#brassCap)" />
+          <path class="bulb-glass-off" d="M125.8 58.2 C123 62 122.8 67.2 125.3 70.6 C126.8 72.4 129.2 72.4 130.7 70.6 C133.2 67.2 133 62 130.2 58.2 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" />
+          <path class="bulb-glass-on" d="M125.8 58.2 C123 62 122.8 67.2 125.3 70.6 C126.8 72.4 129.2 72.4 130.7 70.6 C133.2 67.2 133 62 130.2 58.2 Z" fill="url(#glassLit)" stroke="rgba(255,238,200,0.72)" stroke-width="0.7" />
+          <circle class="bulb-filament" cx="128" cy="64.5" r="1.6" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb" data-bulb="3" style="--sway-delay: -0.6s">
+          <line x1="184" y1="30" x2="184" y2="44" stroke="#423b34" stroke-width="1" />
+          <circle class="bulb-halo" cx="184" cy="52" r="25" fill="url(#edisonHalo)" />
+          <rect x="181.5" y="43" width="5" height="4.8" rx="1" fill="url(#brassCap)" />
+          <path class="bulb-glass-off" d="M182 47.8 C179.6 51 179.4 55.8 181.6 58.8 C183 60.4 185 60.4 186.4 58.8 C188.6 55.8 188.4 51 186 47.8 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" />
+          <path class="bulb-glass-on" d="M182 47.8 C179.6 51 179.4 55.8 181.6 58.8 C183 60.4 185 60.4 186.4 58.8 C188.6 55.8 188.4 51 186 47.8 Z" fill="url(#glassLit)" stroke="rgba(255,238,200,0.72)" stroke-width="0.7" />
+          <circle class="bulb-filament" cx="184" cy="53.5" r="1.4" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb" data-bulb="4" style="--sway-delay: -2.9s">
+          <line x1="240" y1="24" x2="240" y2="46" stroke="#423b34" stroke-width="1.1" />
+          <circle class="bulb-halo" cx="240" cy="56" r="31" fill="url(#edisonHalo)" />
+          <rect x="237" y="45" width="6" height="5.5" rx="1.1" fill="url(#brassCap)" />
+          <path class="bulb-glass-off" d="M237.6 50.5 C234.5 54.6 234.2 60.2 237 64 C238.6 66 241.4 66 243 64 C245.8 60.2 245.5 54.6 242.4 50.5 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.75" />
+          <path class="bulb-glass-on" d="M237.6 50.5 C234.5 54.6 234.2 60.2 237 64 C238.6 66 241.4 66 243 64 C245.8 60.2 245.5 54.6 242.4 50.5 Z" fill="url(#glassLit)" stroke="rgba(255,238,200,0.75)" stroke-width="0.75" />
+          <circle class="bulb-filament" cx="240" cy="57.5" r="1.7" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb" data-bulb="5" style="--sway-delay: -1.6s">
+          <line x1="296" y1="31" x2="296" y2="46" stroke="#423b34" stroke-width="1" />
+          <circle class="bulb-halo" cx="296" cy="54" r="25" fill="url(#edisonHalo)" />
+          <rect x="293.5" y="45" width="5" height="4.8" rx="1" fill="url(#brassCap)" />
+          <path class="bulb-glass-off" d="M294 49.8 C291.6 53 291.4 57.8 293.6 60.8 C295 62.4 297 62.4 298.4 60.8 C300.6 57.8 300.4 53 298 49.8 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" />
+          <path class="bulb-glass-on" d="M294 49.8 C291.6 53 291.4 57.8 293.6 60.8 C295 62.4 297 62.4 298.4 60.8 C300.6 57.8 300.4 53 298 49.8 Z" fill="url(#glassLit)" stroke="rgba(255,238,200,0.72)" stroke-width="0.7" />
+          <circle class="bulb-filament" cx="296" cy="55.5" r="1.4" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb" data-bulb="6" style="--sway-delay: -0.3s">
+          <line x1="352" y1="34" x2="352" y2="55" stroke="#423b34" stroke-width="1" />
+          <circle class="bulb-halo" cx="352" cy="64" r="28" fill="url(#edisonHalo)" />
+          <rect x="349.2" y="54" width="5.6" height="5.2" rx="1" fill="url(#brassCap)" />
+          <path class="bulb-glass-off" d="M349.8 59.2 C347 63 346.8 68.2 349.3 71.6 C350.8 73.4 353.2 73.4 354.7 71.6 C357.2 68.2 357 63 354.2 59.2 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" />
+          <path class="bulb-glass-on" d="M349.8 59.2 C347 63 346.8 68.2 349.3 71.6 C350.8 73.4 353.2 73.4 354.7 71.6 C357.2 68.2 357 63 354.2 59.2 Z" fill="url(#glassLit)" stroke="rgba(255,238,200,0.72)" stroke-width="0.7" />
+          <circle class="bulb-filament" cx="352" cy="65.5" r="1.6" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb" data-bulb="7" style="--sway-delay: -2.1s">
+          <line x1="406" y1="29" x2="406" y2="46" stroke="#423b34" stroke-width="1" />
+          <circle class="bulb-halo" cx="406" cy="54" r="26" fill="url(#edisonHalo)" />
+          <rect x="403.5" y="45" width="5" height="5" rx="1" fill="url(#brassCap)" />
+          <path class="bulb-glass-off" d="M404 50 C401.4 53.4 401.2 58.4 403.5 61.4 C404.9 63 407.1 63 408.5 61.4 C410.8 58.4 410.6 53.4 408 50 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" />
+          <path class="bulb-glass-on" d="M404 50 C401.4 53.4 401.2 58.4 403.5 61.4 C404.9 63 407.1 63 408.5 61.4 C410.8 58.4 410.6 53.4 408 50 Z" fill="url(#glassLit)" stroke="rgba(255,238,200,0.72)" stroke-width="0.7" />
+          <circle class="bulb-filament" cx="406" cy="56" r="1.5" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb" data-bulb="8" style="--sway-delay: -3.4s">
+          <line x1="458" y1="18" x2="458" y2="33" stroke="#423b34" stroke-width="1" />
+          <circle class="bulb-halo" cx="458" cy="41" r="24" fill="url(#edisonHalo)" />
+          <rect x="455.5" y="32" width="5" height="4.8" rx="1" fill="url(#brassCap)" />
+          <path class="bulb-glass-off" d="M456 36.8 C453.6 40 453.4 44.8 455.6 47.8 C457 49.4 459 49.4 460.4 47.8 C462.6 44.8 462.4 40 460 36.8 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" />
+          <path class="bulb-glass-on" d="M456 36.8 C453.6 40 453.4 44.8 455.6 47.8 C457 49.4 459 49.4 460.4 47.8 C462.6 44.8 462.4 40 460 36.8 Z" fill="url(#glassLit)" stroke="rgba(255,238,200,0.7)" stroke-width="0.7" />
+          <circle class="bulb-filament" cx="458" cy="42.5" r="1.4" fill="#fff9e6" />
+        </g>
+
+        <!-- Untaian 2 (8 lampu fairy lebih kecil & berjenjang di celah) -->
+        <g class="edison-bulb edison-bulb--mini" data-bulb="9" style="--sway-delay: -0.8s">
+          <line x1="48" y1="43" x2="48" y2="62" stroke="#3c352f" stroke-width="0.85" />
+          <circle class="bulb-halo" cx="48" cy="68" r="20" fill="url(#edisonHalo)" />
+          <rect x="46.2" y="61" width="3.6" height="3.6" rx="0.8" fill="url(#brassCap)" />
+          <circle class="bulb-glass-off" cx="48" cy="68.2" r="3.4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.6" />
+          <circle class="bulb-glass-on" cx="48" cy="68.2" r="3.4" fill="url(#glassLit)" stroke="rgba(255,238,200,0.68)" stroke-width="0.6" />
+          <circle class="bulb-filament" cx="48" cy="68.2" r="1.15" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb edison-bulb--mini" data-bulb="10" style="--sway-delay: -2.0s">
+          <line x1="101" y1="53" x2="101" y2="75" stroke="#3c352f" stroke-width="0.85" />
+          <circle class="bulb-halo" cx="101" cy="81" r="21" fill="url(#edisonHalo)" />
+          <rect x="99.2" y="74" width="3.6" height="3.6" rx="0.8" fill="url(#brassCap)" />
+          <circle class="bulb-glass-off" cx="101" cy="81.2" r="3.5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.6" />
+          <circle class="bulb-glass-on" cx="101" cy="81.2" r="3.5" fill="url(#glassLit)" stroke="rgba(255,238,200,0.68)" stroke-width="0.6" />
+          <circle class="bulb-filament" cx="101" cy="81.2" r="1.2" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb edison-bulb--mini" data-bulb="11" style="--sway-delay: -1.4s">
+          <line x1="156" y1="46" x2="156" y2="66" stroke="#3c352f" stroke-width="0.85" />
+          <circle class="bulb-halo" cx="156" cy="72" r="20" fill="url(#edisonHalo)" />
+          <rect x="154.2" y="65" width="3.6" height="3.6" rx="0.8" fill="url(#brassCap)" />
+          <circle class="bulb-glass-off" cx="156" cy="72.2" r="3.4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.6" />
+          <circle class="bulb-glass-on" cx="156" cy="72.2" r="3.4" fill="url(#glassLit)" stroke="rgba(255,238,200,0.68)" stroke-width="0.6" />
+          <circle class="bulb-filament" cx="156" cy="72.2" r="1.15" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb edison-bulb--mini" data-bulb="12" style="--sway-delay: -2.7s">
+          <line x1="212" y1="51" x2="212" y2="76" stroke="#3c352f" stroke-width="0.85" />
+          <circle class="bulb-halo" cx="212" cy="82" r="22" fill="url(#edisonHalo)" />
+          <rect x="210.2" y="75" width="3.6" height="3.6" rx="0.8" fill="url(#brassCap)" />
+          <circle class="bulb-glass-off" cx="212" cy="82.2" r="3.6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.6" />
+          <circle class="bulb-glass-on" cx="212" cy="82.2" r="3.6" fill="url(#glassLit)" stroke="rgba(255,238,200,0.7)" stroke-width="0.6" />
+          <circle class="bulb-filament" cx="212" cy="82.2" r="1.25" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb edison-bulb--mini" data-bulb="13" style="--sway-delay: -0.4s">
+          <line x1="268" y1="54" x2="268" y2="78" stroke="#3c352f" stroke-width="0.85" />
+          <circle class="bulb-halo" cx="268" cy="84" r="22" fill="url(#edisonHalo)" />
+          <rect x="266.2" y="77" width="3.6" height="3.6" rx="0.8" fill="url(#brassCap)" />
+          <circle class="bulb-glass-off" cx="268" cy="84.2" r="3.6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.6" />
+          <circle class="bulb-glass-on" cx="268" cy="84.2" r="3.6" fill="url(#glassLit)" stroke="rgba(255,238,200,0.7)" stroke-width="0.6" />
+          <circle class="bulb-filament" cx="268" cy="84.2" r="1.25" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb edison-bulb--mini" data-bulb="14" style="--sway-delay: -3.1s">
+          <line x1="324" y1="51" x2="324" y2="70" stroke="#3c352f" stroke-width="0.85" />
+          <circle class="bulb-halo" cx="324" cy="76" r="20" fill="url(#edisonHalo)" />
+          <rect x="322.2" y="69" width="3.6" height="3.6" rx="0.8" fill="url(#brassCap)" />
+          <circle class="bulb-glass-off" cx="324" cy="76.2" r="3.4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.6" />
+          <circle class="bulb-glass-on" cx="324" cy="76.2" r="3.4" fill="url(#glassLit)" stroke="rgba(255,238,200,0.68)" stroke-width="0.6" />
+          <circle class="bulb-filament" cx="324" cy="76.2" r="1.15" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb edison-bulb--mini" data-bulb="15" style="--sway-delay: -1.8s">
+          <line x1="379" y1="42" x2="379" y2="68" stroke="#3c352f" stroke-width="0.85" />
+          <circle class="bulb-halo" cx="379" cy="74" r="21" fill="url(#edisonHalo)" />
+          <rect x="377.2" y="67" width="3.6" height="3.6" rx="0.8" fill="url(#brassCap)" />
+          <circle class="bulb-glass-off" cx="379" cy="74.2" r="3.5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.6" />
+          <circle class="bulb-glass-on" cx="379" cy="74.2" r="3.5" fill="url(#glassLit)" stroke="rgba(255,238,200,0.68)" stroke-width="0.6" />
+          <circle class="bulb-filament" cx="379" cy="74.2" r="1.2" fill="#fff9e6" />
+        </g>
+
+        <g class="edison-bulb edison-bulb--mini" data-bulb="16" style="--sway-delay: -2.4s">
+          <line x1="432" y1="41" x2="432" y2="61" stroke="#3c352f" stroke-width="0.85" />
+          <circle class="bulb-halo" cx="432" cy="67" r="20" fill="url(#edisonHalo)" />
+          <rect x="430.2" y="60" width="3.6" height="3.6" rx="0.8" fill="url(#brassCap)" />
+          <circle class="bulb-glass-off" cx="432" cy="67.2" r="3.4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.6" />
+          <circle class="bulb-glass-on" cx="432" cy="67.2" r="3.4" fill="url(#glassLit)" stroke="rgba(255,238,200,0.68)" stroke-width="0.6" />
+          <circle class="bulb-filament" cx="432" cy="67.2" r="1.15" fill="#fff9e6" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Top Chrome: Scene Progress + Audio Control -->
+    <header id="topBar" class="top-bar">
+      <div class="scene-indicator">
+        <span id="sceneLabel">01 / 08</span>
+      </div>
+      <div class="top-right">
+        <span id="soundHint" class="sound-hint">(sound on, babe)</span>
+        <button id="audioToggle" type="button" class="audio-pill" hidden aria-label="Putar atau jeda musik latar" aria-pressed="false">
+          <span class="audio-disc" aria-hidden="true"></span>
+          <span id="audioToggleText">Jeda Musik</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scene 1: PIN -->
+    <section id="scene-pin" class="scene is-active" data-scene="pin" tabindex="-1" aria-label="Kunci PIN">
+      <div class="pin-ambient-gradient" aria-hidden="true"></div>
+      <div class="scene-body scene-body--center">
+        <p id="pinEyebrow" class="eyebrow">KHUSUS UNTUKMU</p>
+        <h1 id="pinName" class="script-title">Daisy</h1>
+        <p id="pinPrompt" class="soft-copy">Masukkan 4 digit kode rahasia</p>
+
+        <div id="pinDots" class="pin-dots" aria-label="0 dari 4 digit terisi">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <p id="pinFeedback" class="pin-feedback" role="status"></p>
+
+        <div class="keypad" role="group" aria-label="Tombol angka PIN">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <span class="key-spacer" aria-hidden="true"></span>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-btn--ghost" data-action="backspace" aria-label="Hapus satu angka">Hapus</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 2: Lamp -->
+    <section id="scene-lamp" class="scene" data-scene="lamp" aria-label="Nyalakan lampu bohlam ruangan">
+      <!-- Siluet jendela ruang redup yang samar terlihat ketika lampu dinyalakan -->
+      <div class="lamp-window-backdrop" aria-hidden="true">
+        <svg class="lamp-window-svg" viewBox="0 0 420 620" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="windowNightGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2c241d" stop-opacity="0.72" />
+              <stop offset="55%" stop-color="#1d1917" stop-opacity="0.82" />
+              <stop offset="100%" stop-color="#141210" stop-opacity="0.96" />
+            </linearGradient>
+            <radialGradient id="windowWarmFalloff" cx="50%" cy="18%" r="72%">
+              <stop offset="0%" stop-color="#e8b062" stop-opacity="0.22" />
+              <stop offset="48%" stop-color="#c99352" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#141210" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="curtainLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#12100e" stop-opacity="0.9" />
+              <stop offset="68%" stop-color="#231c16" stop-opacity="0.5" />
+              <stop offset="100%" stop-color="#2a221b" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="curtainRight" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#12100e" stop-opacity="0.9" />
+              <stop offset="68%" stop-color="#231c16" stop-opacity="0.5" />
+              <stop offset="100%" stop-color="#2a221b" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Cahaya hangat samar di dinding belakang -->
+          <rect x="0" y="0" width="420" height="620" fill="url(#windowWarmFalloff)" />
+
+          <!-- Bingkai luar jendela tinggi -->
+          <g opacity="0.78">
+            <rect x="82" y="108" width="256" height="336" rx="128" fill="url(#windowNightGlass)" stroke="rgba(218,182,128,0.16)" stroke-width="2" />
+            <!-- Bayangan ranting lembut di balik kaca -->
+            <path d="M104 286 Q142 252 178 260 M136 264 Q152 242 164 234 M160 258 Q186 236 204 242" fill="none" stroke="rgba(16,14,12,0.52)" stroke-width="2.4" stroke-linecap="round" />
+            <ellipse cx="166" cy="233" rx="7" ry="3.2" transform="rotate(-24 166 233)" fill="rgba(16,14,12,0.42)" />
+            <ellipse cx="196" cy="242" rx="8" ry="3.5" transform="rotate(14 196 242)" fill="rgba(16,14,12,0.4)" />
+            <!-- Kisi-kisi / mullion jendela -->
+            <line x1="210" y1="108" x2="210" y2="444" stroke="rgba(22,18,15,0.88)" stroke-width="7" />
+            <line x1="210" y1="108" x2="210" y2="444" stroke="rgba(222,186,132,0.15)" stroke-width="1" />
+            <line x1="82" y1="242" x2="338" y2="242" stroke="rgba(22,18,15,0.88)" stroke-width="6" />
+            <line x1="82" y1="242" x2="338" y2="242" stroke="rgba(222,186,132,0.14)" stroke-width="1" />
+            <line x1="82" y1="344" x2="338" y2="344" stroke="rgba(22,18,15,0.86)" stroke-width="6" />
+            <line x1="82" y1="344" x2="338" y2="344" stroke="rgba(222,186,132,0.12)" stroke-width="1" />
+            <!-- Ambang jendela bawah -->
+            <rect x="66" y="442" width="288" height="10" rx="2" fill="rgba(20,17,14,0.92)" stroke="rgba(222,186,132,0.16)" stroke-width="0.9" />
+          </g>
+
+          <!-- Siluet tirai tipis di kiri & kanan jendela -->
+          <path d="M52 94 Q108 240 84 480 L52 480 Z" fill="url(#curtainLeft)" />
+          <path d="M368 94 Q312 240 336 480 L368 480 Z" fill="url(#curtainRight)" />
+          <!-- Jatuhan bayangan cahaya lembut ke lantai/dinding bawah -->
+          <polygon points="84,452 336,452 372,580 48,580" fill="rgba(232,176,98,0.035)" />
+        </svg>
+      </div>
+
+      <!-- Tali tarik panjang berfisika bandul di sebelah kanan -->
+      <div id="pullCordStage" class="pull-cord-stage">
+        <svg class="pull-cord-svg" overflow="visible" aria-hidden="true">
+          <defs>
+            <radialGradient id="cordBrass" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#fff0c8" />
+              <stop offset="48%" stop-color="#dfb267" />
+              <stop offset="100%" stop-color="#8b622b" />
+            </radialGradient>
+            <radialGradient id="cordBeadGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f7ba63" stop-opacity="0.52" />
+              <stop offset="48%" stop-color="#e59a42" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#e59a42" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="cordPaperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8f0dc" />
+              <stop offset="56%" stop-color="#efe3c6" />
+              <stop offset="100%" stop-color="#dfd0ad" />
+            </linearGradient>
+            <filter id="cordTagShadow" x="-16%" y="-20%" width="132%" height="150%">
+              <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#05060b" flood-opacity="0.52" />
+            </filter>
+          </defs>
+
+          <!-- Pengait tali di kabel lampu atas -->
+          <circle id="pullCordAnchor" cx="80" cy="34" r="3" fill="rgba(218, 224, 238, 0.72)" />
+
+          <!-- Tali panjang melengkung dinamis -->
+          <path id="pullCordPath" class="pull-cord-line" d="M80 34 Q80 240 80 440" fill="none" stroke-width="1.9" stroke-linecap="round" />
+
+          <!-- Label kertas robek miring + bandul emas bercahaya di ujung tali -->
+          <g id="pullCordBobSvg" transform="translate(80, 440)">
+            <!-- Tag kertas krem bertakik -->
+            <g class="cord-paper-tag" transform="translate(-14, -44) rotate(-4.5)" filter="url(#cordTagShadow)">
+              <path
+                d="M-54 -22 L-47 -17 L-42 -22 L42 -22 L47 -17 L54 -22 L58 20 L51 16 L45 22 L-45 22 L-51 16 L-58 20 Z"
+                fill="url(#cordPaperGrad)"
+                stroke="rgba(162, 140, 102, 0.34)"
+                stroke-width="0.9"
+              />
+              <text
+                x="0"
+                y="-3"
+                text-anchor="middle"
+                class="cord-tag-text"
+              >Pull for</text>
+              <text
+                x="0"
+                y="13"
+                text-anchor="middle"
+                class="cord-tag-text"
+              >the lights</text>
+            </g>
+
+            <!-- Cahaya hangat di sekitar bandul emas -->
+            <circle class="cord-bead-halo" cx="0" cy="11" r="24" fill="url(#cordBeadGlow)" />
+            <!-- Sambungan & bandul emas oval bercahaya -->
+            <line x1="0" y1="-22" x2="0" y2="1" class="pull-cord-line" stroke-width="1.7" />
+            <circle cx="0" cy="1" r="2.2" fill="#cfa460" />
+            <ellipse cx="0" cy="11" rx="6.2" ry="9.4" fill="url(#cordBrass)" />
+            <ellipse cx="-2" cy="7.5" rx="1.5" ry="3.4" fill="rgba(255, 252, 240, 0.62)" />
+          </g>
+        </svg>
+
+        <button id="lampPullBtn" type="button" class="pull-cord-handle" aria-label="Pull the cord down to turn on the lights"></button>
+      </div>
+
+      <div class="scene-body scene-body--lamp">
+        <div class="scene-copy-block scene-copy-block--lamp">
+          <p id="lampSlugline" class="lamp-slugline typewriter-text">
+            <span id="lampSlugPrefix" class="lamp-slug-prefix">INT. DARK ROOM</span><span id="lampTimeGroup" class="lamp-time-group"><span class="lamp-slug-dash">— </span><span id="lampClock" class="lamp-clock-glow">10:14 PM</span></span>
+          </p>
+          <p id="lampGreeting" class="lamp-greeting typewriter-text">Happy birthday, sweetheart!</p>
+          <p id="lampHeadline" class="lamp-headline"></p>
+          <p id="lampSub" class="lamp-sub"></p>
+        </div>
+
+        <div class="scene-actions scene-actions--lamp">
+          <button id="toVinylBtn" type="button" class="btn-editorial btn-theme--lamp lamp-next-btn" aria-hidden="true" tabindex="-1">Click here, babe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Vinyl -->
+    <section id="scene-vinyl" class="scene" data-scene="vinyl" aria-label="Pemutar piringan hitam">
+      <div class="scene-body scene-body--vinyl scene-body--under-bulbs">
+        <div id="turntableStage" class="turntable-stage" role="button" tabindex="0" aria-label="Ketuk piringan hitam untuk memutar musik">
+          <svg class="turntable-svg" viewBox="0 0 300 240" role="img" aria-label="Pemutar piringan hitam kayu minimalis">
+            <defs>
+              <linearGradient id="walnutPlinth" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4e3b2c" />
+                <stop offset="50%" stop-color="#3c2c21" />
+                <stop offset="100%" stop-color="#2a1f18" />
+              </linearGradient>
+              <linearGradient id="deckSurface" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#22201e" />
+                <stop offset="100%" stop-color="#191716" />
+              </linearGradient>
+              <radialGradient id="vinylSheen" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#343230" />
+                <stop offset="45%" stop-color="#171615" />
+                <stop offset="100%" stop-color="#0e0d0c" />
+              </radialGradient>
+              <linearGradient id="brassArm" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8c6f47" />
+                <stop offset="45%" stop-color="#dfc08d" />
+                <stop offset="100%" stop-color="#7c603b" />
+              </linearGradient>
+            </defs>
+
+            <rect x="20" y="24" width="260" height="202" rx="16" fill="rgba(0,0,0,0.42)" />
+            <rect x="16" y="14" width="268" height="202" rx="14" fill="url(#walnutPlinth)" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <rect x="24" y="22" width="252" height="186" rx="9" fill="url(#deckSurface)" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+
+            <circle cx="122" cy="115" r="81" fill="#3a3632" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+
+            <g id="vinylDisc" class="vinyl-disc-group">
+              <circle cx="122" cy="115" r="76" fill="url(#vinylSheen)" />
+              <circle cx="122" cy="115" r="68" fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="0.9" />
+              <circle cx="122" cy="115" r="59" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="0.9" />
+              <circle cx="122" cy="115" r="50" fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="0.9" />
+              <circle cx="122" cy="115" r="41" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="0.9" />
+              <path d="M66 64 A76 76 0 0 1 112 40" fill="none" stroke="rgba(255,248,236,0.12)" stroke-width="3" stroke-linecap="round" />
+              <path d="M178 166 A76 76 0 0 1 132 190" fill="none" stroke="rgba(255,248,236,0.09)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="122" cy="115" r="27" fill="#efe6d5" />
+              <circle cx="122" cy="115" r="23" fill="none" stroke="rgba(36,34,32,0.2)" stroke-width="0.7" />
+              <text x="122" y="106" text-anchor="middle" fill="#4f483f" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="5.5" font-weight="500" letter-spacing="1.4">SIDE A</text>
+              <text id="vinylLabelName" x="122" y="128" text-anchor="middle" fill="#242220" font-family="'New York', ui-serif, Georgia, serif" font-size="8.4" font-style="italic">Daisy</text>
+              <circle cx="122" cy="115" r="3.4" fill="#22201e" />
+              <circle cx="122" cy="115" r="1.4" fill="#d8be90" />
+            </g>
+
+            <circle id="turntableLed" class="turntable-led" cx="40" cy="190" r="3.2" fill="#4a443e" />
+            <rect x="242" y="138" width="4" height="44" rx="2" fill="#121110" />
+            <rect x="238" y="154" width="12" height="7" rx="1.5" fill="#9a8360" />
+
+            <g id="tonearmGroup" class="tonearm-group">
+              <circle cx="240" cy="56" r="17" fill="#2c2926" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+              <circle cx="240" cy="56" r="9" fill="url(#brassArm)" />
+              <path d="M240 56 L236 124 C235 138 228 148 214 156" fill="none" stroke="url(#brassArm)" stroke-width="3.6" stroke-linecap="round" />
+              <rect x="204" y="150" width="15" height="8" rx="2" transform="rotate(-32 211 154)" fill="#2b2826" stroke="#c8ab7c" stroke-width="0.9" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="vinyl-caption-block">
+          <p id="vinylSongLine" class="vinyl-song-line typewriter-text">(It's your song today, baby)</p>
+        </div>
+
+        <div class="scene-actions">
+          <button id="playVinylBtn" type="button" class="btn-editorial btn-theme--vinyl" hidden>Putar Musik</button>
+          <button id="toGalleryBtn" type="button" class="btn-editorial btn-theme--vinyl vinyl-next-btn" hidden>Mau lanjut? Klik ini ya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4: Gallery -->
+    <section id="scene-gallery" class="scene" data-scene="gallery" aria-label="Starring kenangan">
+      <div class="scene-body scene-body--balanced scene-body--under-bulbs">
+        <div class="slide-mount-wrap">
+          <figure id="slideMount" class="slide-mount">
+            <h2 id="starringTitle" class="starring-title">Starring</h2>
+            <div id="slideMediaBox" class="slide-media-box">
+              <div id="slideMediaStage" class="slide-media-stage"></div>
+              <!-- Grain, scanline, and glitch overlays -->
+              <svg class="film-grain-svg" aria-hidden="true">
+                <filter id="analogGrainFilter">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+                  <feColorMatrix type="saturate" values="0" />
+                </filter>
+                <rect width="100%" height="100%" filter="url(#analogGrainFilter)" />
+              </svg>
+              <div class="film-scan-overlay" aria-hidden="true"></div>
+              <div class="film-glitch-bar" aria-hidden="true"></div>
+            </div>
+            <figcaption id="slideCaption" class="slide-caption typewriter-text"></figcaption>
+          </figure>
+        </div>
+
+        <div class="scene-actions scene-actions--row">
+          <button id="galleryPrevBtn" type="button" class="btn-text-link" hidden>Kembali</button>
+          <button id="galleryNextBtn" type="button" class="btn-editorial btn-theme--gallery">Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5: Cake & candles -->
+    <section id="scene-cake" class="scene" data-scene="cake" data-lit="0" aria-label="Kue ulang tahun dan lima lilin">
+      <div class="cake-ambient-glow" aria-hidden="true"></div>
+      <div class="cake-silhouette-halo" aria-hidden="true"></div>
+
+      <div class="scene-body scene-body--balanced scene-body--cake">
+        <div class="scene-header-block scene-header-block--tight">
+          <p id="candleCounter" class="counter-tag">0 / 5</p>
+        </div>
+
+        <div id="cakeStage" class="cake-stage">
+          <canvas id="cakeSparksCanvas" class="cake-sparks-canvas" aria-hidden="true"></canvas>
+
+          <svg class="cake-svg" viewBox="0 0 300 244" role="img" aria-label="Kue ulang tahun dengan lima lilin">
+            <defs>
+              <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f7cf86" stop-opacity="0.72" />
+                <stop offset="55%" stop-color="#e59e48" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#e59e48" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="cakeFrosting" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e6dfd3" />
+                <stop offset="32%" stop-color="#f6f2ea" />
+                <stop offset="72%" stop-color="#efe8dc" />
+                <stop offset="100%" stop-color="#d7cfc1" />
+              </linearGradient>
+              <linearGradient id="cakeTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fbf9f4" />
+                <stop offset="100%" stop-color="#eae3d6" />
+              </linearGradient>
+              <linearGradient id="waxStick" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d7c29e" />
+                <stop offset="45%" stop-color="#f2e4cb" />
+                <stop offset="100%" stop-color="#c3aa80" />
+              </linearGradient>
+              <linearGradient id="plateTone" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#c9c2b8" />
+                <stop offset="50%" stop-color="#eae5dd" />
+                <stop offset="100%" stop-color="#b8b0a5" />
+              </linearGradient>
+            </defs>
+
+            <g class="cake-body-art">
+              <ellipse cx="150" cy="227" rx="94" ry="10" fill="rgba(0,0,0,0.42)" />
+              <path d="M124 210 L176 210 L168 224 L132 224 Z" fill="#bdb5aa" />
+              <ellipse cx="150" cy="224" rx="34" ry="5" fill="#d5cec4" />
+
+              <ellipse cx="150" cy="204" rx="104" ry="15" fill="url(#plateTone)" />
+              <ellipse cx="150" cy="201" rx="96" ry="11" fill="#f3efe8" />
+
+              <path d="M72 122 L72 194 C72 204 228 204 228 194 L228 122 Z" fill="url(#cakeFrosting)" />
+              <path d="M73 148 Q112 156 150 150 T227 148" fill="none" stroke="rgba(168,155,136,0.22)" stroke-width="2" />
+              <path d="M73 172 Q118 179 156 173 T227 171" fill="none" stroke="rgba(168,155,136,0.2)" stroke-width="2" />
+
+              <ellipse cx="150" cy="122" rx="78" ry="14" fill="url(#cakeTop)" />
+              <ellipse cx="150" cy="122" rx="70" ry="10" fill="none" stroke="rgba(182,168,148,0.28)" stroke-width="1" />
+            </g>
+
+            <g id="candlesLayer">
+              <!-- Lilin 1 -->
+              <g class="candle-group" data-candle="0" tabindex="0" role="button" aria-label="Nyalakan lilin 1">
+                <rect x="80" y="34" width="28" height="92" fill="transparent" />
+                <circle class="candle-halo" cx="94" cy="54" r="32" fill="url(#flameGlow)" />
+                <rect class="candle-wax" x="90.8" y="75" width="6.4" height="46" rx="2.2" fill="url(#waxStick)" />
+                <line class="candle-wick" x1="94" y1="75" x2="94" y2="67" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <circle class="wick-ember" cx="94" cy="67" r="2.2" fill="#ff7b2e" />
+                <g class="candle-flame">
+                  <path d="M94 42 C100.5 52 100.5 62 94 67 C87.5 62 87.5 52 94 42 Z" fill="#e59c42" />
+                  <path d="M94 48 C98 55 98 61.5 94 65.5 C90 61.5 90 55 94 48 Z" fill="#fae09e" />
+                  <ellipse cx="94" cy="61" rx="1.8" ry="3.2" fill="#fffdf5" />
+                </g>
+                <path class="candle-smoke" d="M94 65 C91 55 98 47 93 36 C89 27 95 19 94 12" fill="none" stroke="rgba(228,224,218,0.74)" stroke-width="1.7" stroke-linecap="round" />
+                <path class="candle-smoke candle-smoke--wisp" d="M94 64 C98 56 91 49 96 39 C99 32 94 24 92 17" fill="none" stroke="rgba(210,206,200,0.42)" stroke-width="1.1" stroke-linecap="round" />
+              </g>
+
+              <!-- Lilin 2 -->
+              <g class="candle-group" data-candle="1" tabindex="0" role="button" aria-label="Nyalakan lilin 2">
+                <rect x="108" y="28" width="28" height="98" fill="transparent" />
+                <circle class="candle-halo" cx="122" cy="49" r="32" fill="url(#flameGlow)" />
+                <rect class="candle-wax" x="118.8" y="70" width="6.4" height="51" rx="2.2" fill="url(#waxStick)" />
+                <line class="candle-wick" x1="122" y1="70" x2="122" y2="62" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <circle class="wick-ember" cx="122" cy="62" r="2.2" fill="#ff7b2e" />
+                <g class="candle-flame">
+                  <path d="M122 37 C128.5 47 128.5 57 122 62 C115.5 57 115.5 47 122 37 Z" fill="#e59c42" />
+                  <path d="M122 43 C126 50 126 56.5 122 60.5 C118 56.5 118 50 122 43 Z" fill="#fae09e" />
+                  <ellipse cx="122" cy="56" rx="1.8" ry="3.2" fill="#fffdf5" />
+                </g>
+                <path class="candle-smoke" d="M122 60 C126 50 118 42 123 31 C127 22 121 14 122 8" fill="none" stroke="rgba(228,224,218,0.74)" stroke-width="1.7" stroke-linecap="round" />
+                <path class="candle-smoke candle-smoke--wisp" d="M122 59 C118 51 125 44 120 34 C117 27 122 19 124 12" fill="none" stroke="rgba(210,206,200,0.42)" stroke-width="1.1" stroke-linecap="round" />
+              </g>
+
+              <!-- Lilin 3 (tengah) -->
+              <g class="candle-group" data-candle="2" tabindex="0" role="button" aria-label="Nyalakan lilin 3">
+                <rect x="136" y="24" width="28" height="102" fill="transparent" />
+                <circle class="candle-halo" cx="150" cy="45" r="34" fill="url(#flameGlow)" />
+                <rect class="candle-wax" x="146.8" y="66" width="6.4" height="56" rx="2.2" fill="url(#waxStick)" />
+                <line class="candle-wick" x1="150" y1="66" x2="150" y2="58" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <circle class="wick-ember" cx="150" cy="58" r="2.2" fill="#ff7b2e" />
+                <g class="candle-flame">
+                  <path d="M150 32 C156.8 43 156.8 53 150 58 C143.2 53 143.2 43 150 32 Z" fill="#e59c42" />
+                  <path d="M150 38.5 C154.2 46 154.2 52.5 150 56.5 C145.8 52.5 145.8 46 150 38.5 Z" fill="#fae09e" />
+                  <ellipse cx="150" cy="52" rx="1.9" ry="3.3" fill="#fffdf5" />
+                </g>
+                <path class="candle-smoke" d="M150 56 C147 46 154 38 149 27 C145 18 151 10 150 4" fill="none" stroke="rgba(228,224,218,0.78)" stroke-width="1.8" stroke-linecap="round" />
+                <path class="candle-smoke candle-smoke--wisp" d="M150 55 C154 47 147 40 152 30 C155 23 150 15 148 8" fill="none" stroke="rgba(210,206,200,0.45)" stroke-width="1.1" stroke-linecap="round" />
+              </g>
+
+              <!-- Lilin 4 -->
+              <g class="candle-group" data-candle="3" tabindex="0" role="button" aria-label="Nyalakan lilin 4">
+                <rect x="164" y="28" width="28" height="98" fill="transparent" />
+                <circle class="candle-halo" cx="178" cy="49" r="32" fill="url(#flameGlow)" />
+                <rect class="candle-wax" x="174.8" y="70" width="6.4" height="51" rx="2.2" fill="url(#waxStick)" />
+                <line class="candle-wick" x1="178" y1="70" x2="178" y2="62" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <circle class="wick-ember" cx="178" cy="62" r="2.2" fill="#ff7b2e" />
+                <g class="candle-flame">
+                  <path d="M178 37 C184.5 47 184.5 57 178 62 C171.5 57 171.5 47 178 37 Z" fill="#e59c42" />
+                  <path d="M178 43 C182 50 182 56.5 178 60.5 C174 56.5 174 50 178 43 Z" fill="#fae09e" />
+                  <ellipse cx="178" cy="56" rx="1.8" ry="3.2" fill="#fffdf5" />
+                </g>
+                <path class="candle-smoke" d="M178 60 C175 50 182 42 177 31 C173 22 179 14 178 8" fill="none" stroke="rgba(228,224,218,0.74)" stroke-width="1.7" stroke-linecap="round" />
+                <path class="candle-smoke candle-smoke--wisp" d="M178 59 C182 51 175 44 180 34 C183 27 178 19 176 12" fill="none" stroke="rgba(210,206,200,0.42)" stroke-width="1.1" stroke-linecap="round" />
+              </g>
+
+              <!-- Lilin 5 -->
+              <g class="candle-group" data-candle="4" tabindex="0" role="button" aria-label="Nyalakan lilin 5">
+                <rect x="192" y="34" width="28" height="92" fill="transparent" />
+                <circle class="candle-halo" cx="206" cy="54" r="32" fill="url(#flameGlow)" />
+                <rect class="candle-wax" x="202.8" y="75" width="6.4" height="46" rx="2.2" fill="url(#waxStick)" />
+                <line class="candle-wick" x1="206" y1="75" x2="206" y2="67" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <circle class="wick-ember" cx="206" cy="67" r="2.2" fill="#ff7b2e" />
+                <g class="candle-flame">
+                  <path d="M206 42 C212.5 52 212.5 62 206 67 C199.5 62 199.5 52 206 42 Z" fill="#e59c42" />
+                  <path d="M206 48 C210 55 210 61.5 206 65.5 C202 61.5 202 55 206 48 Z" fill="#fae09e" />
+                  <ellipse cx="206" cy="61" rx="1.8" ry="3.2" fill="#fffdf5" />
+                </g>
+                <path class="candle-smoke" d="M206 65 C210 55 202 47 207 36 C211 27 205 19 206 12" fill="none" stroke="rgba(228,224,218,0.74)" stroke-width="1.7" stroke-linecap="round" />
+                <path class="candle-smoke candle-smoke--wisp" d="M206 64 C202 56 209 49 204 39 C201 32 206 24 208 17" fill="none" stroke="rgba(210,206,200,0.42)" stroke-width="1.1" stroke-linecap="round" />
+              </g>
+            </g>
+          </svg>
+
+          <!-- Kotak Korek Api (Matchbox dengan strip gesek di samping) -->
+          <div id="matchbox" class="matchbox" aria-hidden="true">
+            <svg width="96" height="52" viewBox="0 0 96 52" overflow="visible">
+              <defs>
+                <linearGradient id="boxCover" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3c2c24" />
+                  <stop offset="100%" stop-color="#261b16" />
+                </linearGradient>
+                <linearGradient id="boxTray" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#d8c3a0" />
+                  <stop offset="100%" stop-color="#bfa47b" />
+                </linearGradient>
+                <pattern id="strikerDots" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <circle cx="1.5" cy="1.5" r="0.9" fill="#3a1c14" />
+                  <circle cx="4" cy="3.8" r="0.8" fill="#5e2a1e" />
+                </pattern>
+              </defs>
+              <!-- Bayangan kotak -->
+              <rect x="10" y="14" width="76" height="32" rx="4" fill="rgba(0,0,0,0.42)" />
+              <!-- Laci dalam kotak korek -->
+              <rect x="6" y="10" width="74" height="30" rx="3" fill="url(#boxTray)" stroke="rgba(28,22,18,0.35)" stroke-width="1" />
+              <!-- Selongsong luar -->
+              <rect x="14" y="8" width="72" height="34" rx="3.5" fill="url(#boxCover)" stroke="rgba(210,173,118,0.28)" stroke-width="1" />
+              <!-- Bingkai tipis tutup kotak -->
+              <rect x="20" y="13" width="60" height="20" rx="1.5" fill="none" stroke="rgba(210,173,118,0.38)" stroke-width="0.85" />
+              <text x="50" y="26" text-anchor="middle" fill="#dfc496" font-family="'New York', ui-serif, Georgia, serif" font-size="7.5" font-style="italic" letter-spacing="0.8">Matches</text>
+              <!-- Strip gesek fosfor cokelat-merah di sisi bawah kotak -->
+              <rect x="16" y="36.5" width="68" height="5.5" rx="1" fill="#6b3426" />
+              <rect x="16" y="36.5" width="68" height="5.5" rx="1" fill="url(#strikerDots)" />
+            </svg>
+          </div>
+
+          <div id="matchstick" class="matchstick" role="button" tabindex="0" aria-label="Korek api kayu">
+            <svg width="122" height="46" viewBox="0 0 122 46" overflow="visible">
+              <g transform="rotate(-13 61 25)">
+                <g id="matchFlameTip" class="match-flame-svg">
+                  <circle cx="17" cy="15" r="15" fill="rgba(232,176,98,0.32)" />
+                  <path d="M17 1 C23 10 23 19 17 23 C11 19 11 10 17 1 Z" fill="#e59c42" />
+                  <path d="M17 6 C20.5 12 20.5 18 17 21 C13.5 18 13.5 12 17 6 Z" fill="#fff3cf" />
+                </g>
+                <ellipse cx="19" cy="25" rx="7" ry="4.5" fill="#703628" />
+                <rect x="24" y="22.5" width="84" height="5" rx="2.5" fill="#d8be98" />
+                <rect x="24" y="25.5" width="84" height="2" rx="1" fill="#baa078" />
+              </g>
+            </svg>
+          </div>
+          <p id="matchCaption" class="match-caption">Geser korek ke sumbu lilin</p>
+        </div>
+
+        <div class="ritual-panel">
+          <p id="ritualTitle" class="serif-lead" hidden></p>
+          <p id="ritualSub" class="soft-copy typewriter-text"></p>
+
+          <div id="strikeAction" class="scene-actions">
+            <button id="strikeMatchBtn" type="button" class="btn-editorial btn-theme--match">
+              <svg class="btn-inline-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.5 C10.8 5.2 10.8 9.2 8 11.4 C5.2 9.2 5.2 5.2 8 1.5 Z" fill="currentColor" opacity="0.92" />
+                <line x1="8" y1="11.2" x2="8" y2="14.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+              <span>Nyalakan Korek</span>
+            </button>
+          </div>
+
+          <div id="wishTimerBox" class="wish-timer" hidden>
+            <div class="wish-track"><div id="wishBar" class="wish-bar"></div></div>
+            <span id="wishSeconds" class="counter-tag">10 DETIK</span>
+            <button id="skipWishBtn" type="button" class="btn-text-link wish-skip-btn" aria-hidden="true" tabindex="-1">Sudah selesai</button>
+          </div>
+
+          <div id="blowControls" class="blow-actions" hidden>
+            <button id="blowHoldBtn" type="button" class="btn-blow">
+              <span id="blowHoldFill" class="btn-blow-fill" aria-hidden="true"></span>
+              <span class="btn-blow-text">Tahan untuk Meniup</span>
+            </button>
+            <button id="micToggleBtn" type="button" class="btn-text-link">Atau tiup lewat mikrofon</button>
+            <div id="micMeter" class="mic-meter" hidden>
+              <div id="micMeterFill" class="mic-meter-fill"></div>
+            </div>
+            <span id="micPrivacyNote" class="micro-note" hidden>Tidak ada suara yang direkam.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 6: Peak -->
+    <section id="scene-peak" class="scene" data-scene="peak" aria-label="Perayaan harapan ulang tahun">
+      <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+      <div class="peak-halo" aria-hidden="true"></div>
+
+      <div class="scene-body scene-body--peak scene-body--under-bulbs">
+        <h2 id="peakGreeting" class="peak-greeting">Happy Birthday, sayang!</h2>
+
+        <button id="peakCakeBtn" type="button" class="peak-cake-btn" aria-label="Kue ulang tahun">
+          <svg class="peak-cake-svg" viewBox="0 0 300 244" role="img" aria-label="Kue ulang tahun dengan lima lilin menyala">
+            <defs>
+              <radialGradient id="peakFlameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f7cf86" stop-opacity="0.72" />
+                <stop offset="55%" stop-color="#e59e48" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#e59e48" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="peakFrosting" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e6dfd3" />
+                <stop offset="32%" stop-color="#f6f2ea" />
+                <stop offset="72%" stop-color="#efe8dc" />
+                <stop offset="100%" stop-color="#d7cfc1" />
+              </linearGradient>
+              <linearGradient id="peakCakeTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fbf9f4" />
+                <stop offset="100%" stop-color="#eae3d6" />
+              </linearGradient>
+              <linearGradient id="peakWax" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d7c29e" />
+                <stop offset="45%" stop-color="#f2e4cb" />
+                <stop offset="100%" stop-color="#c3aa80" />
+              </linearGradient>
+              <linearGradient id="peakPlate" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#c9c2b8" />
+                <stop offset="50%" stop-color="#eae5dd" />
+                <stop offset="100%" stop-color="#b8b0a5" />
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="150" cy="227" rx="94" ry="10" fill="rgba(0,0,0,0.42)" />
+            <path d="M124 210 L176 210 L168 224 L132 224 Z" fill="#bdb5aa" />
+            <ellipse cx="150" cy="224" rx="34" ry="5" fill="#d5cec4" />
+
+            <ellipse cx="150" cy="204" rx="104" ry="15" fill="url(#peakPlate)" />
+            <ellipse cx="150" cy="201" rx="96" ry="11" fill="#f3efe8" />
+
+            <path d="M72 122 L72 194 C72 204 228 204 228 194 L228 122 Z" fill="url(#peakFrosting)" />
+            <path d="M73 148 Q112 156 150 150 T227 148" fill="none" stroke="rgba(168,155,136,0.22)" stroke-width="2" />
+            <path d="M73 172 Q118 179 156 173 T227 171" fill="none" stroke="rgba(168,155,136,0.2)" stroke-width="2" />
+
+            <ellipse cx="150" cy="122" rx="78" ry="14" fill="url(#peakCakeTop)" />
+            <ellipse cx="150" cy="122" rx="70" ry="10" fill="none" stroke="rgba(182,168,148,0.28)" stroke-width="1" />
+
+            <!-- 5 Lilin menyala hangat -->
+            <g class="peak-candles">
+              <g class="peak-candle-item">
+                <circle cx="94" cy="54" r="30" fill="url(#peakFlameGlow)" opacity="0.65" />
+                <rect x="90.8" y="75" width="6.4" height="46" rx="2.2" fill="url(#peakWax)" />
+                <line x1="94" y1="75" x2="94" y2="67" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <g class="peak-flame">
+                  <path d="M94 42 C100.5 52 100.5 62 94 67 C87.5 62 87.5 52 94 42 Z" fill="#e59c42" />
+                  <path d="M94 48 C98 55 98 61.5 94 65.5 C90 61.5 90 55 94 48 Z" fill="#fae09e" />
+                  <ellipse cx="94" cy="61" rx="1.8" ry="3.2" fill="#fffdf5" />
+                </g>
+              </g>
+              <g class="peak-candle-item">
+                <circle cx="122" cy="49" r="30" fill="url(#peakFlameGlow)" opacity="0.65" />
+                <rect x="118.8" y="70" width="6.4" height="51" rx="2.2" fill="url(#peakWax)" />
+                <line x1="122" y1="70" x2="122" y2="62" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <g class="peak-flame" style="animation-delay: -0.4s">
+                  <path d="M122 37 C128.5 47 128.5 57 122 62 C115.5 57 115.5 47 122 37 Z" fill="#e59c42" />
+                  <path d="M122 43 C126 50 126 56.5 122 60.5 C118 56.5 118 50 122 43 Z" fill="#fae09e" />
+                  <ellipse cx="122" cy="56" rx="1.8" ry="3.2" fill="#fffdf5" />
+                </g>
+              </g>
+              <g class="peak-candle-item">
+                <circle cx="150" cy="45" r="32" fill="url(#peakFlameGlow)" opacity="0.72" />
+                <rect x="146.8" y="66" width="6.4" height="56" rx="2.2" fill="url(#peakWax)" />
+                <line x1="150" y1="66" x2="150" y2="58" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <g class="peak-flame" style="animation-delay: -0.9s">
+                  <path d="M150 32 C156.8 43 156.8 53 150 58 C143.2 53 143.2 43 150 32 Z" fill="#e59c42" />
+                  <path d="M150 38.5 C154.2 46 154.2 52.5 150 56.5 C145.8 52.5 145.8 46 150 38.5 Z" fill="#fae09e" />
+                  <ellipse cx="150" cy="52" rx="1.9" ry="3.3" fill="#fffdf5" />
+                </g>
+              </g>
+              <g class="peak-candle-item">
+                <circle cx="178" cy="49" r="30" fill="url(#peakFlameGlow)" opacity="0.65" />
+                <rect x="174.8" y="70" width="6.4" height="51" rx="2.2" fill="url(#peakWax)" />
+                <line x1="178" y1="70" x2="178" y2="62" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <g class="peak-flame" style="animation-delay: -1.3s">
+                  <path d="M178 37 C184.5 47 184.5 57 178 62 C171.5 57 171.5 47 178 37 Z" fill="#e59c42" />
+                  <path d="M178 43 C182 50 182 56.5 178 60.5 C174 56.5 174 50 178 43 Z" fill="#fae09e" />
+                  <ellipse cx="178" cy="56" rx="1.8" ry="3.2" fill="#fffdf5" />
+                </g>
+              </g>
+              <g class="peak-candle-item">
+                <circle cx="206" cy="54" r="30" fill="url(#peakFlameGlow)" opacity="0.65" />
+                <rect x="202.8" y="75" width="6.4" height="46" rx="2.2" fill="url(#peakWax)" />
+                <line x1="206" y1="75" x2="206" y2="67" stroke="#2c2926" stroke-width="1.5" stroke-linecap="round" />
+                <g class="peak-flame" style="animation-delay: -1.7s">
+                  <path d="M206 42 C212.5 52 212.5 62 206 67 C199.5 62 199.5 52 206 42 Z" fill="#e59c42" />
+                  <path d="M206 48 C210 55 210 61.5 206 65.5 C202 61.5 202 55 206 48 Z" fill="#fae09e" />
+                  <ellipse cx="206" cy="61" rx="1.8" ry="3.2" fill="#fffdf5" />
+                </g>
+              </g>
+            </g>
+          </svg>
+        </button>
+
+        <p id="wishTimestamp" class="wish-stamp typewriter-text"></p>
+
+        <div class="scene-actions">
+          <button id="toCardsBtn" type="button" class="btn-editorial btn-theme--letter">Buka Kartu Surat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 7: Letter stack -->
+    <section id="scene-cards" class="scene" data-scene="cards" aria-label="Tumpukan lembar surat">
+      <div class="scene-body scene-body--balanced scene-body--under-bulbs">
+        <div class="card-deck-wrap">
+          <div id="cardDeck" class="card-deck" aria-live="polite"></div>
+        </div>
+
+        <div class="cards-footer">
+          <div class="scene-actions scene-actions--row">
+            <button id="cardPrevBtn" type="button" class="btn-text-link" hidden>Kembali</button>
+            <button id="cardNextBtn" type="button" class="btn-editorial btn-theme--letter">Lembar Berikutnya</button>
+          </div>
+          <div id="cardExtraActions" class="card-extra-actions" hidden>
+            <button id="readAllBtn" type="button" class="btn-outline">Baca Sekaligus &amp; Simpan Gambar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 8: Ending -->
+    <section id="scene-end" class="scene" data-scene="end" aria-label="Penutup">
+      <!-- Latar slideshow foto semi-transparan yang muncul dari cahaya lampu atas & lilin -->
+      <div id="endPhotoBackdrop" class="end-photo-backdrop" aria-hidden="true"></div>
+      <div class="end-light-veil" aria-hidden="true"></div>
+
+      <div class="scene-body scene-body--ending">
+        <div class="end-centerpiece">
+          <div class="keepsake-candle" aria-hidden="true">
+            <svg width="88" height="114" viewBox="0 0 96 128">
+              <defs>
+                <radialGradient id="endGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f6ce85" stop-opacity="0.72" />
+                  <stop offset="52%" stop-color="#e59e48" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#e59e48" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="48" cy="38" r="42" fill="url(#endGlow)" />
+              <g class="end-flame">
+                <path d="M48 18 C54 28 54 38 48 43 C42 38 42 28 48 18 Z" fill="#e59c42" />
+                <path d="M48 24 C52 31 52 37 48 41 C44 37 44 31 48 24 Z" fill="#fae09e" />
+                <ellipse cx="48" cy="37" rx="1.8" ry="3" fill="#fffdf5" />
+              </g>
+              <line x1="48" y1="43" x2="48" y2="50" stroke="#36322e" stroke-width="1.4" />
+              <rect x="44" y="50" width="8" height="50" rx="3" fill="#e8d7ba" />
+              <ellipse cx="48" cy="102" rx="28" ry="6" fill="#9c8057" />
+              <ellipse cx="48" cy="101" rx="23" ry="4" fill="#c7ab7c" />
+            </svg>
+          </div>
+
+          <div class="end-copy-block">
+            <p id="endTitle" class="script-title script-title--md">Happy Birthday</p>
+            <span class="end-divider" aria-hidden="true"></span>
+            <p id="endNote" class="soft-copy end-note-copy"></p>
+            <p id="endMeta" class="counter-tag end-meta-tag"></p>
+          </div>
+        </div>
+
+        <div class="end-actions">
+          <button id="endSaveLetterBtn" type="button" class="btn-editorial btn-theme--letter">Baca &amp; Simpan Surat</button>
+          <div class="end-links-row">
+            <button id="relightBtn" type="button" class="btn-text-link">Nyalakan lilin lagi</button>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <button id="restartAllBtn" type="button" class="btn-text-link">Ulang dari awal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full letter modal -->
+  <div id="letterModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalLetterTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="modal-eyebrow">Surat Utuh</span>
+        <button id="closeLetterModalBtn" type="button" class="modal-close" aria-label="Tutup surat">Tutup</button>
+      </div>
+      <div class="modal-scroll">
+        <article class="archival-letter">
+          <span class="archival-tape" aria-hidden="true"></span>
+          <span class="archival-grain" aria-hidden="true"></span>
+          <h2 id="modalLetterTitle" class="archival-script">Untukmu</h2>
+          <p id="modalLetterDate" class="archival-date"></p>
+          <div id="modalLetterBody" class="archival-body"></div>
+          <div class="archival-sign-row">
+            <p id="modalLetterSignature" class="archival-sign"></p>
+            <span class="archival-wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="38" height="38">
+                <circle cx="20" cy="20" r="17" fill="#91352b" />
+                <circle cx="20" cy="20" r="13.5" fill="none" stroke="rgba(255,224,196,0.34)" stroke-width="1" />
+                <path d="M20 12.5 C22.5 16.5 22.5 21 20 24.5 C17.5 21 17.5 16.5 20 12.5 Z" fill="rgba(255,232,208,0.62)" />
+              </svg>
+            </span>
+          </div>
+        </article>
+      </div>
+      <div class="modal-footer">
+        <button id="saveLetterPngBtn" type="button" class="btn-editorial btn-theme--letter">Simpan sebagai Gambar (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="assets/nama.js"></script>
+  <script src="assets/pin/pin.js"></script>
+  <script src="assets/halaman2.js"></script>
+  <script src="assets/surat/surat.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
