@@ -17,6 +17,7 @@ class BirthdayAudio {
     this.activeTrackKey = "A";
     this.fallbackSynth = config.fallbackSynth !== false;
     this.targetVolume = typeof config.volume === "number" ? config.volume : 0.45;
+    this.duckRatio = 1;
 
     this.ctx = null;
     this.masterGain = null;
@@ -42,6 +43,33 @@ class BirthdayAudio {
       this.pauseMusic();
     }
     this.activeTrackKey = trackKey;
+    this.duckRatio = 1;
+  }
+
+  getEffectiveVolume() {
+    return Math.max(0, Math.min(1, this.targetVolume * this.duckRatio));
+  }
+
+  setDuck(ratio = 1, durationMs = 450) {
+    const clamped = Math.max(0.05, Math.min(1, Number(ratio) || 1));
+    this.duckRatio = clamped;
+    if (!this.isPlaying || this.isFadingOut) return;
+
+    const nextVol = this.getEffectiveVolume();
+    const track = this.getActiveTrack();
+    if (track.el && !track.el.paused) {
+      this.rampElementVolume(track.el, track.el.volume, nextVol, durationMs);
+      return;
+    }
+
+    if (this.ctx && this.musicGain) {
+      const now = this.ctx.currentTime;
+      const durSec = Math.max(durationMs / 1000, 0.08);
+      const currentGain = Math.max(this.musicGain.gain.value, 0.0001);
+      this.musicGain.gain.cancelScheduledValues(now);
+      this.musicGain.gain.setValueAtTime(currentGain, now);
+      this.musicGain.gain.linearRampToValueAtTime(Math.max(nextVol, 0.0001), now + durSec);
+    }
   }
 
   ensureContext() {
@@ -137,7 +165,7 @@ class BirthdayAudio {
       track.el.volume = 0;
       try {
         await track.el.play();
-        this.rampElementVolume(track.el, 0, this.targetVolume, fadeDurationMs);
+        this.rampElementVolume(track.el, 0, this.getEffectiveVolume(), fadeDurationMs);
         return true;
       } catch (_) {
         if (!this.fallbackSynth) {
@@ -164,7 +192,7 @@ class BirthdayAudio {
     const durSec = Math.max(fadeDurationMs / 1000, 0.2);
     this.musicGain.gain.cancelScheduledValues(now);
     this.musicGain.gain.setValueAtTime(0.0001, now);
-    this.musicGain.gain.linearRampToValueAtTime(this.targetVolume, now + durSec);
+    this.musicGain.gain.linearRampToValueAtTime(Math.max(this.getEffectiveVolume(), 0.0001), now + durSec);
 
     if (this.activeTrackKey === "B") {
       this.scheduleTrackB();

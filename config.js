@@ -19,12 +19,12 @@ window.BIRTHDAY_CONFIG = {
   audio: {
     trackA: {
       // Contoh: "assets/music/song1.mp3"
-      src: "assets/music/song1.mp3",
+      src: "",
       title: "Untuk Hari Lahirmu",
     },
     trackB: {
       // Contoh: "assets/music/song2.mp3"
-      src: "assets/music/song2.mp3",
+      src: "",
       title: "Harapan Baru",
     },
     fallbackSynth: true,
@@ -66,34 +66,34 @@ window.BIRTHDAY_CONFIG = {
     {
       type: "image",
       src: "assets/img/img1.jpg",
-      alt: " ",
-      caption: " ",
+      alt: "Meja kayu dengan dua cangkir kopi dan lilin menyala",
+      caption: "Obrolan sore yang tidak pernah terburu-buru.",
     },
     {
       type: "image",
       src: "assets/img/img2.jpg",
-      alt: " ",
-      caption: " ",
+      alt: "Vas keramik dengan bunga putih di dekat jendela",
+      caption: "Cahaya pagi dan hari-hari yang tenang.",
     },
     {
       type: "image",
       src: "assets/img/img3.jpg",
-      alt: " ",
-      caption: " ",
+      alt: "Kue ulang tahun minimalis di atas piring keramik",
+      caption: "Satu hari khusus untuk merayakan kehadiranmu.",
     },
     {
       type: "image",
       src: "assets/img/img4.jpg",
-      alt: " ",
-      caption: " ",
+      alt: "Bayangan dedaunan lembut di dinding hangat",
+      caption: "Semoga langkahmu ke depan selalu terasa ringan.",
     },
     {
       type: "video",
       // Ubah enabled menjadi true setelah kamu menaruh file video di assets/video/vid1.mp4
-      enabled: true,
+      enabled: false,
       src: "assets/video/vid1.mp4",
       poster: "assets/img/img1.jpg",
-      caption: " ",
+      caption: "Potongan video singkat yang selalu ingin diulang.",
     },
   ],
 
