@@ -90,7 +90,7 @@ window.BIRTHDAY_CONFIG = {
     {
       type: "video",
       // Ubah enabled menjadi true setelah kamu menaruh file video di assets/video/vid1.mp4
-      enabled: enabled,
+      enabled: true,
       src: "assets/video/vid1.mp4",
       poster: "assets/img/img1.jpg",
       caption: " ",
