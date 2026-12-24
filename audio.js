@@ -251,7 +251,7 @@ class BirthdayAudio {
         return true;
       }
 
-      // Secondary fallback to HTMLAudioElement (e.g. file:// local open where fetch is blocked)
+      // Fallback when opened via file:// where fetch is blocked
       try {
         if (!track.el) {
           track.el = new Audio(track.src);
@@ -372,7 +372,6 @@ class BirthdayAudio {
     this.noteTimers = [];
   }
 
-  // LAGU A: Slow, intimate felt-piano arrangement of Happy Birthday in F major
   scheduleTrackA() {
     this.clearTimers();
     if (!this.isPlaying || this.activeTrackKey !== "A") return;
@@ -437,7 +436,6 @@ class BirthdayAudio {
     }, totalMs);
   }
 
-  // LAGU B: Luminous, warm D-major celesta/felt-piano lullaby after blowing out candles
   scheduleTrackB() {
     this.clearTimers();
     if (!this.isPlaying || this.activeTrackKey !== "B") return;
@@ -449,32 +447,26 @@ class BirthdayAudio {
     };
 
     const beat = 0.78;
-    // Gentle 3/4 nocturnal waltz progression: Dmaj9 -> Bm7 -> Gmaj7 -> A13sus4
     const phrase = [
-      // Bar 1-2: Dmaj9
       [0.0,  "Fs5", 1.8, ["D3", "A3", "Cs4", "Fs4"]],
       [1.8,  "E5",  1.1, null],
       [3.0,  "D5",  1.4, ["D3", "A3", "E4"]],
       [4.5,  "A4",  1.4, null],
 
-      // Bar 3-4: Bm7
       [6.0,  "D5",  1.8, ["B3", "Fs4", "A4"]],
       [7.8,  "Cs5", 1.1, null],
       [9.0,  "B4",  1.5, ["B3", "D4", "A4"]],
       [10.5, "Fs4", 1.4, null],
 
-      // Bar 5-6: Gmaj7
       [12.0, "B4",  1.7, ["G3", "D4", "Fs4"]],
       [13.8, "A4",  1.1, null],
       [15.0, "G4",  1.5, ["G3", "B3", "D4"]],
       [16.5, "A4",  1.4, null],
 
-      // Bar 7-8: Em9 -> A13sus4
       [18.0, "B4",  1.6, ["E3", "B3", "D4", "Fs4"]],
       [19.6, "D5",  1.2, null],
       [21.0, "E5",  2.4, ["A3", "D4", "G4", "Cs5"]],
 
-      // Bar 9-10: Resolution Dmaj9
       [24.0, "Fs5", 2.0, ["D3", "A3", "Cs4", "E4", "Fs4"]],
       [26.2, "D5",  3.2, ["D3", "A3", "D4", "Fs4"]],
     ];
@@ -541,7 +533,6 @@ class BirthdayAudio {
     oscWarm.stop(now + duration + 0.4);
   }
 
-  // Softer, bell-like warm celesta voice for Track B
   playCelestaNote(frequency, duration, velocity = 0.22, offsetSec = 0) {
     const ctx = this.ctx;
     if (!ctx || !frequency) return;
@@ -811,7 +802,6 @@ class BirthdayAudio {
     g.connect(this.sfxGain);
     noise.start(now);
 
-    // Warm Dmaj9 shimmer bridging cleanly into Track B
     [293.66, 369.99, 440.0, 554.37, 659.25].forEach((hz, idx) => {
       const osc = ctx.createOscillator();
       const cg = ctx.createGain();
