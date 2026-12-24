@@ -74,8 +74,6 @@ a:focus-visible,
   display: none !important;
 }
 
-/* ---------- STUDIO BACKDROP & AMBIENT LIGHTING ---------- */
-
 .studio-backdrop {
   position: fixed;
   inset: 0;
@@ -95,8 +93,6 @@ body[data-ambient="candle"] .studio-backdrop {
 body[data-ambient="blackout"] .studio-backdrop {
   background: #0b0a09;
 }
-
-/* ---------- FULL-VIEWPORT STAGE FRAME ---------- */
 
 .stage-frame {
   position: relative;
@@ -121,8 +117,6 @@ body[data-ambient="blackout"] .stage-frame {
   background: #0c0b0a;
 }
 
-/* Overhead string lights */
-
 .overhead-canopy {
   position: absolute;
   top: 0;
@@ -141,7 +135,6 @@ body[data-ambient="blackout"] .stage-frame {
   opacity: 0;
 }
 
-/* Smooth pulled-up ceiling retraction when entering Scene 5 (Cake) */
 .stage-frame[data-overhead="retracted"] .overhead-canopy {
   transform: translateY(-154px);
   opacity: 0;
@@ -221,7 +214,6 @@ body[data-ambient="blackout"] .stage-frame {
   transition: opacity 0.45s var(--ease);
 }
 
-/* Fast transition during filament flicker bursts */
 .edison-bulb.is-bulb-flickering .bulb-halo,
 .edison-bulb.is-bulb-flickering .bulb-glass-on,
 .edison-bulb.is-bulb-flickering .bulb-filament {
@@ -358,8 +350,6 @@ body[data-ambient="blackout"] .stage-frame {
   to { transform: rotate(360deg); }
 }
 
-/* ---------- SCENE TRANSITION SYSTEM ---------- */
-
 .scene {
   position: absolute;
   inset: 0;
@@ -440,8 +430,6 @@ body[data-ambient="blackout"] .stage-frame {
   gap: 6px;
   max-width: 38ch;
 }
-
-/* Shared typography & controls */
 
 .eyebrow {
   margin: 0;
@@ -584,7 +572,6 @@ body[data-ambient="blackout"] .stage-frame {
     opacity 0.2s ease;
 }
 
-/* Inner frame and hover sheen */
 .btn-editorial::before {
   content: "";
   position: absolute;
@@ -644,7 +631,6 @@ body[data-ambient="blackout"] .stage-frame {
   color: var(--candle);
 }
 
-/* Per-scene button variants */
 .btn-theme--lamp {
   background: linear-gradient(180deg, rgba(246, 234, 212, 0.98) 0%, rgba(227, 204, 166, 0.96) 100%);
   color: #1f1812;
@@ -1058,7 +1044,6 @@ body[data-ambient="blackout"] .stage-frame {
   max-width: 30ch;
 }
 
-/* Ambient glow behind Scene 2 copy */
 .scene-copy-block--lamp::before {
   content: "";
   position: absolute;
@@ -1468,7 +1453,7 @@ body[data-ambient="blackout"] .stage-frame {
   filter: contrast(1.06) saturate(0.9) sepia(0.09);
 }
 
-/* View-only custom video player (hides native browser download & long-press save) */
+/* Custom video player */
 .custom-video-shell {
   position: relative;
   width: 100%;
@@ -1612,7 +1597,6 @@ body[data-ambient="blackout"] .stage-frame {
   cursor: pointer;
 }
 
-/* Grain, scanline, and glitch overlays for gallery images and video */
 .film-grain-svg {
   position: absolute;
   inset: -18%;
@@ -1738,7 +1722,6 @@ body[data-ambient="blackout"] .stage-frame {
   transition: opacity 0.7s ease;
 }
 
-/* Backlit rim glow shown after candles are blown out */
 .cake-silhouette-halo {
   position: absolute;
   inset: 0;
@@ -1918,7 +1901,6 @@ body[data-ambient="blackout"] .stage-frame {
   100% { opacity: 0; stroke-dashoffset: -34; transform: translateY(-28px); }
 }
 
-/* Matchbox & Matchstick Strike Mechanics */
 .matchbox {
   position: absolute;
   left: 18px;
@@ -2310,7 +2292,6 @@ body[data-ambient="blackout"] .stage-frame {
   pointer-events: none;
 }
 
-/* Translucent kraft washi masking tape holding the top torn edge */
 .paper-washi-tape {
   position: absolute;
   top: -10px;
@@ -2350,7 +2331,6 @@ body[data-ambient="blackout"] .stage-frame {
   left: 48%;
 }
 
-/* Tactile torn-edge vintage cotton paper sheet (3:4 portrait letter) */
 .paper-sheet {
   position: relative;
   width: 100%;
@@ -2363,9 +2343,7 @@ body[data-ambient="blackout"] .stage-frame {
   overflow: hidden;
   background-color: #f5ecd9;
   background-image:
-    /* Subtle left notebook margin line */
     linear-gradient(90deg, transparent 0, transparent 24px, rgba(176, 98, 86, 0.2) 24px, rgba(176, 98, 86, 0.2) 25px, transparent 25px),
-    /* Ruled horizontal writing lines matched to handwriting line-height */
     repeating-linear-gradient(
       to bottom,
       transparent 0px,
@@ -2373,14 +2351,12 @@ body[data-ambient="blackout"] .stage-frame {
       rgba(145, 118, 86, 0.13) 27px,
       rgba(145, 118, 86, 0.13) 28px
     ),
-    /* Warm vintage cotton paper tone */
     linear-gradient(166deg, #faf4e6 0%, #f5ebd7 48%, #ede0c6 100%);
   box-shadow:
     inset 0 0 34px rgba(138, 102, 58, 0.15),
     inset 0 1px 0 rgba(255, 253, 248, 0.7);
 }
 
-/* Paper grain texture overlay inside the sheet */
 .paper-sheet::before {
   content: "";
   position: absolute;
@@ -2391,7 +2367,6 @@ body[data-ambient="blackout"] .stage-frame {
   background-size: 9px 9px;
 }
 
-/* Torn-edge clip-path variants for stacked sheets */
 .paper-tear-v0 {
   clip-path: polygon(
     0% 1.6%, 3.5% 0.4%, 7% 1.9%, 11.5% 0.6%, 16% 1.8%, 21% 0.5%, 26% 1.7%, 31% 0.4%, 36% 1.6%,
@@ -2431,7 +2406,6 @@ body[data-ambient="blackout"] .stage-frame {
   );
 }
 
-/* Faint horizontal letter fold crease across the middle */
 .paper-fold-crease {
   position: absolute;
   left: 0;
@@ -2450,7 +2424,6 @@ body[data-ambient="blackout"] .stage-frame {
   );
 }
 
-/* Tea-stain patina ring in lower-right corner */
 .paper-patina-ring {
   position: absolute;
   right: -24px;
@@ -2778,7 +2751,6 @@ body[data-ambient="blackout"] .stage-frame {
   background: rgba(226, 190, 134, 0.48);
 }
 
-/* Vintage ruled parchment letter sheet resting inside the dark desk modal */
 .archival-letter {
   position: relative;
   width: 100%;
@@ -2994,7 +2966,6 @@ body[data-ambient="blackout"] .stage-frame {
     padding-top: 66px;
   }
 
-  /* Scene 2: Left typewriter block + long right-side pull cord on desktop */
   .scene-body--lamp {
     max-width: 780px;
     padding-top: clamp(160px, 24dvh, 232px);
@@ -3006,7 +2977,6 @@ body[data-ambient="blackout"] .stage-frame {
     right: max(8vw, calc(50% - 380px));
   }
 
-  /* Scene 3: Focused centered desktop vinyl composition */
   .scene[data-scene="vinyl"] .turntable-stage {
     max-width: 368px;
   }
@@ -3015,7 +2985,6 @@ body[data-ambient="blackout"] .stage-frame {
     font-size: 20px;
   }
 
-  /* Scene 4: Expansive archival gallery framing */
   .slide-mount {
     max-width: 640px;
   }
@@ -3030,7 +2999,6 @@ body[data-ambient="blackout"] .stage-frame {
     max-width: 52ch;
   }
 
-  /* Scene 5: Balanced 2-column desktop stage for Cake Ritual (preserves exact cakeStage geometry) */
   .scene[data-scene="cake"] .scene-body {
     display: grid;
     grid-template-columns: 300px minmax(280px, 400px);
@@ -3062,12 +3030,10 @@ body[data-ambient="blackout"] .stage-frame {
     align-items: flex-start;
   }
 
-  /* Scene 6: Generous centered celebration cake */
   .peak-cake-svg {
     width: 296px;
   }
 
-  /* Scene 7: Tall 3:4 portrait handwritten torn-paper letter stack */
   .scene[data-scene="cards"] .scene-body--under-bulbs {
     padding-top: 74px;
   }
@@ -3114,7 +3080,7 @@ body[data-ambient="blackout"] .stage-frame {
   }
 }
 
-/* ---------- SHORT MOBILE VIEWPORTS (e.g. iPhone SE 667px) ---------- */
+/* Short viewports */
 
 @media (max-height: 690px) {
   .overhead-svg {
@@ -3215,7 +3181,7 @@ body[data-ambient="blackout"] .stage-frame {
   }
 }
 
-/* ---------- REDUCED MOTION ---------- */
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   *,
