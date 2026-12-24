@@ -383,8 +383,34 @@
     buildCardDeck();
     hydrateLetterModal();
 
-    $("endNote").textContent = cfg.ending.note;
-    $("endTitle").textContent = `Happy Birthday, ${cfg.recipient.name}.`;
+    const endNoteEl = $("endNote");
+    endNoteEl.textContent = "";
+    const noteText = String(cfg.ending.note || "");
+    const newlineIdx = noteText.indexOf("\n");
+    const sentenceBreakIdx = newlineIdx === -1 ? noteText.indexOf(". ") : -1;
+    if (newlineIdx !== -1) {
+      endNoteEl.append(
+        document.createTextNode(noteText.slice(0, newlineIdx) + " "),
+        Object.assign(document.createElement("br"), { className: "desktop-br" }),
+        document.createTextNode(noteText.slice(newlineIdx + 1).trimStart())
+      );
+    } else if (sentenceBreakIdx !== -1) {
+      endNoteEl.append(
+        document.createTextNode(noteText.slice(0, sentenceBreakIdx + 1) + " "),
+        Object.assign(document.createElement("br"), { className: "desktop-br" }),
+        document.createTextNode(noteText.slice(sentenceBreakIdx + 2))
+      );
+    } else {
+      endNoteEl.textContent = noteText;
+    }
+
+    const endTitleEl = $("endTitle");
+    endTitleEl.textContent = "";
+    endTitleEl.append(
+      document.createTextNode("Happy Birthday, "),
+      Object.assign(document.createElement("br"), { className: "desktop-br" }),
+      document.createTextNode(`${cfg.recipient.name}.`)
+    );
   }
 
   $("audioToggle").addEventListener("click", async () => {
