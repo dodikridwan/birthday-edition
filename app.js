@@ -4,8 +4,14 @@
     cfg.recipient = Object.assign({}, cfg.recipient, window.TARGET_PROFILE);
   }
   if (window.PIN_CONFIG && typeof window.PIN_CONFIG === "object") {
-    if (window.PIN_CONFIG.code != null) {
-      cfg.pin = String(window.PIN_CONFIG.code).trim();
+    const rawHash = typeof window.PIN_CONFIG.codeHash === "string" ? window.PIN_CONFIG.codeHash.trim().toLowerCase() : "";
+    const rawCode = window.PIN_CONFIG.code != null ? String(window.PIN_CONFIG.code).trim() : "";
+    if (rawHash) {
+      cfg.pinHash = rawHash;
+      cfg.pin = "";
+    } else if (rawCode) {
+      cfg.pin = rawCode;
+      cfg.pinHash = "";
     }
     if (window.PIN_CONFIG.eyebrow != null) cfg.intro.pinEyebrow = window.PIN_CONFIG.eyebrow;
     if (window.PIN_CONFIG.prompt != null) cfg.intro.pinPrompt = window.PIN_CONFIG.prompt;
@@ -157,7 +163,6 @@
     clearBulbIgnitionTimers();
     edisonBulbs.forEach((b) => b.classList.remove("is-bulb-on", "is-bulb-flickering"));
 
-    // Acak urutan semua lampu dengan Fisher-Yates setiap kali dinyalakan
     const shuffled = edisonBulbs.slice();
     for (let i = shuffled.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -166,7 +171,6 @@
       shuffled[j] = tmp;
     }
 
-    // Pilih 6–9 lampu acak untuk efek kedip filamen realistis beberapa kali sebelum menyala penuh
     const flickerCount = Math.min(shuffled.length, 6 + Math.floor(Math.random() * 4));
     const flickerPool = new Set();
     while (flickerPool.size < flickerCount) {
@@ -188,7 +192,6 @@
         return;
       }
 
-      // 2 atau 3 kali kedipan cepat sebelum akhirnya menyala penuh
       const blinks = 2 + Math.floor(Math.random() * 2);
       let cursor = baseDelay;
 
@@ -217,7 +220,6 @@
         cursor = offAt + offDur;
       }
 
-      // Nyala penuh permanen setelah selesai berkedip
       const finalOnAt = cursor;
       bulbIgnitionTimers.push(
         setTimeout(() => {
@@ -250,7 +252,6 @@
     syncAudioPill();
   }
 
-  // ---------- SCENE ROUTER ----------
   function goToScene(name) {
     if (!SCENES.includes(name)) return;
 
@@ -324,7 +325,6 @@
     }
   }
 
-  // ---------- 1. HYDRATE CONTENT FROM CONFIG ----------
   function getValidatedMedia() {
     const list = Array.isArray(cfg.media) ? cfg.media : [];
     const images = [];
@@ -349,23 +349,19 @@
   function hydrateContent() {
     document.title = `Khusus Untukmu — ${cfg.recipient.name}`;
 
-    // Scene 1: PIN
     $("pinEyebrow").textContent = cfg.intro.pinEyebrow;
     $("pinName").textContent = cfg.recipient.name;
     $("pinPrompt").textContent = cfg.intro.pinPrompt;
     $("pinFeedback").textContent = cfg.intro.pinHint || "";
 
-    // Scene 2: Lamp
     syncLampCopy();
     $("toVinylBtn").textContent = cfg.intro.litButtonLabel || "Klik ini ya";
 
-    // Scene 3: Vinyl
     $("vinylLabelName").textContent = cfg.recipient.name;
     $("vinylSongLine").textContent = (cfg.vinyl && cfg.vinyl.songLine) || "(It's your song today, baby)";
     $("toGalleryBtn").textContent =
       (cfg.vinyl && cfg.vinyl.nextButtonLabel) || "Mau lanjut? Klik ini ya";
 
-    // Preload foto galeri & siapkan latar slideshow Babak 8
     const endPhotoBackdrop = $("endPhotoBackdrop");
     endPhotoBackdrop.innerHTML = "";
     galleryItems.forEach((item) => {
@@ -381,20 +377,16 @@
       }
     });
 
-    // Scene 6: Peak
     const nickname = cfg.recipient.nickname || "sayang";
     $("peakGreeting").textContent = `Happy Birthday, ${nickname}!`;
 
-    // Scene 7 & Modal: Cards
     buildCardDeck();
     hydrateLetterModal();
 
-    // Scene 8: Ending
     $("endNote").textContent = cfg.ending.note;
     $("endTitle").textContent = `Happy Birthday, ${cfg.recipient.name}.`;
   }
 
-  // ---------- TOP AUDIO PILL ----------
   $("audioToggle").addEventListener("click", async () => {
     musicPausedForWish = false;
     await audio.toggleMusic();
@@ -408,7 +400,6 @@
     }
   });
 
-  // Scene 1: PIN (mouse, touch, keyboard)
   let pinBuffer = "";
   let pinBusy = false;
 
@@ -478,9 +469,76 @@
     pinFeedback.classList.remove("is-error");
   }
 
-  function verifyPin() {
-    if (pinBuffer === String(cfg.pin)) {
-      pinBusy = true;
+  function sha256Fallback(str) {
+    const bytes = new TextEncoder().encode(str);
+    const len = bytes.length;
+    const bitLen = len * 8;
+    const totalLen = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(totalLen);
+    buf.set(bytes);
+    buf[len] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(totalLen - 8, Math.floor(bitLen / 0x100000000), false);
+    view.setUint32(totalLen - 4, bitLen >>> 0, false);
+
+    const k = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+    ];
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+    for (let offset = 0; offset < totalLen; offset += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getUint32(offset + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + k[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map((v) => v.toString(16).padStart(8, "0")).join("");
+  }
+
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      try {
+        const digest = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+      } catch (_) {}
+    }
+    return sha256Fallback(str);
+  }
+
+  async function verifyPin() {
+    pinBusy = true;
+    const targetHash = typeof cfg.pinHash === "string" ? cfg.pinHash.trim().toLowerCase() : "";
+    const isMatch = targetHash
+      ? (await sha256Hex(pinBuffer)) === targetHash
+      : pinBuffer === String(cfg.pin || "");
+
+    if (isMatch) {
       pinFeedback.textContent = "Terbuka...";
       pinFeedback.classList.remove("is-error");
       triggerHaptic([16, 32, 24]);
@@ -498,7 +556,6 @@
       return;
     }
 
-    pinBusy = true;
     audio.playError();
     triggerHaptic([35, 45, 35]);
     pinDotsEl.classList.add("is-error");
@@ -557,7 +614,6 @@
     true
   );
 
-  // Support pasting 4-digit PIN directly on PC/laptop
   document.addEventListener("paste", (e) => {
     if (currentScene !== "pin" || pinBusy) return;
     const text = (e.clipboardData && e.clipboardData.getData("text")) || "";
@@ -578,7 +634,6 @@
     });
   }
 
-  // Scene 2: Lamp & pull cord
   let lampIsLit = false;
   let lampEverLit = false;
   const lampScene = $("scene-lamp");
@@ -775,7 +830,6 @@
       triggerLampCopyFade();
       setLampNextButtonVisible(false);
 
-      // Tunggu lampu selesai berkedip & ruangan terasa hangat sebelum tombol meluncur masuk halus
       const revealDelay = Math.max(920, Math.min(1380, settleMs + 140));
       lampRevealTimer = setTimeout(() => {
         if (lampIsLit && currentScene === "lamp") {
@@ -844,7 +898,6 @@
     lampPullBtn.classList.remove("is-pulling");
   });
 
-  // Keyboard accessibility fallback
   lampPullBtn.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -860,7 +913,6 @@
     goToScene("vinyl");
   });
 
-  // Scene 3: Vinyl player
   let vinylStarted = false;
   let vinylRevealTimers = [];
   const turntableStage = $("turntableStage");
@@ -910,7 +962,6 @@
     toGalleryBtn.hidden = false;
     toGalleryBtn.classList.remove("is-visible");
 
-    // Reset arm to resting position, then glide smoothly onto the vinyl over 1 full second
     turntableStage.classList.remove("is-arm-moving", "is-spinning");
     void turntableStage.offsetWidth;
     requestAnimationFrame(() => {
@@ -921,7 +972,6 @@
 
     if (!fromAuto) triggerHaptic(16);
 
-    // Subtle platter spin-up & needle drop right as the tonearm lands (~0.92s)
     vinylRevealTimers.push(
       setTimeout(() => {
         if (currentScene !== "vinyl") return;
@@ -930,7 +980,6 @@
       }, 920)
     );
 
-    // Start the song right at 1.0s once the tonearm needle settles onto the groove
     vinylRevealTimers.push(
       setTimeout(async () => {
         if (currentScene !== "vinyl") return;
@@ -942,7 +991,7 @@
           showAudioPill();
           playVinylBtn.hidden = true;
         } else {
-          // Fallback only if browser blocked autoplay without prior gesture (e.g. direct ?scene=vinyl)
+          // Fallback if autoplay is blocked on direct ?scene=vinyl
           playVinylBtn.hidden = false;
         }
       }, 1000)
@@ -995,7 +1044,6 @@
     goToScene("gallery");
   });
 
-  // Scene 4: Gallery
   let galleryIdx = 0;
   let glitchPulseTimer = null;
   const starringTitle = $("starringTitle");
@@ -1269,7 +1317,6 @@
     }
   });
 
-  // Scene 5: Cake, matchbox & 5 candles
   const TOTAL_CANDLES = 5;
   const cakeScene = $("scene-cake");
   const cakeStage = $("cakeStage");
@@ -1313,7 +1360,6 @@
   let micSustainedMs = 0;
   let micLastFrame = 0;
 
-  // Lightweight 2D Canvas Sparks Engine (Matchbox friction sparks + Blown-out candle ember sparks)
   let sparkParticles = [];
   let sparkRafId = null;
 
@@ -1368,7 +1414,6 @@
           tail: true,
         });
       } else {
-        // Dying candle ember sparks rising & drifting gently in the dark
         const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
         const speed = 0.55 + Math.random() * 1.65;
         sparkParticles.push({
@@ -1496,7 +1541,6 @@
     strikeAction.hidden = true;
     audio.ensureContext();
 
-    // Animate matchstick sweeping across the matchbox striker strip
     matchstick.classList.remove("is-returning");
     matchstick.style.transform = "";
     matchstick.classList.add("is-striking");
@@ -1506,7 +1550,6 @@
       setTimeout(() => {
         audio.playMatchStrike();
         triggerHaptic([18, 22]);
-        // Burst friction sparks along the matchbox striker strip
         spawnCakeSparks(74, 266, 18, "strike");
       }, 170)
     );
@@ -1566,7 +1609,6 @@
       matchCaption.classList.remove("is-visible");
       cakeStage.classList.add("is-cake-zoomed");
 
-      // Let the 5th flame settle & cake glide closer for 0.8s before fading music into Make a Wish
       strikeTimers.push(
         setTimeout(() => {
           if (currentScene === "cake" && cakePhase === "preparing-wish") {
@@ -1577,7 +1619,6 @@
     }
   }
 
-  // Matchstick Pointer Drag
   let isDraggingMatch = false;
   let dragPointerId = null;
 
@@ -1695,7 +1736,6 @@
     skipWishBtn.tabIndex = visible ? 0 : -1;
   }
 
-  // Make a Wish (10 seconds)
   function enterWishPhase() {
     cakePhase = "wish";
     isDraggingMatch = false;
@@ -1757,7 +1797,6 @@
     }
   });
 
-  // Blow Out Candles (Hold + Optional Mic)
   function enterBlowPhase() {
     cakePhase = "blow";
     wishTimerBox.hidden = true;
@@ -1947,7 +1986,6 @@
       }, 280)
     );
 
-    // Switch to Lagu B and fade it smoothly in during the quiet dark silhouette moment
     extinguishTimers.push(
       setTimeout(() => {
         audio.setTrack("B");
@@ -1968,7 +2006,6 @@
     );
   }
 
-  // Scene 6: Peak
   const peakCakeBtn = $("peakCakeBtn");
   const wishTimestampEl = $("wishTimestamp");
 
@@ -2049,7 +2086,6 @@
     requestAnimationFrame(draw);
   }
 
-  // Scene 7: Letter stack (max 8 sheets)
   const MAX_LETTER_PAGES = 8;
   const cardDeck = $("cardDeck");
   const cardPrevBtn = $("cardPrevBtn");
@@ -2165,7 +2201,6 @@
     }, 340);
   }
 
-  // Swipe left / right gesture on the torn-paper stack
   let cardSwipeStartX = 0;
   let cardSwipeStartY = 0;
   let cardSwipeActive = false;
@@ -2219,7 +2254,6 @@
 
   cardPrevBtn.addEventListener("click", () => stepCard(-1));
 
-  // Full letter modal & PNG export
   const letterModal = $("letterModal");
 
   function hydrateLetterModal() {
@@ -2335,11 +2369,9 @@
       canvas.height = height;
       const ctx = canvas.getContext("2d");
 
-      // Warm dark table backdrop behind torn cream paper
       ctx.fillStyle = "#191614";
       ctx.fillRect(0, 0, width, height);
 
-      // Draw organic torn-paper sheet path
       const sheetLeft = 46;
       const sheetRight = width - 46;
       const sheetTop = 48;
@@ -2366,7 +2398,6 @@
       ctx.fill();
       ctx.clip();
 
-      // Subtle ruled notebook lines
       ctx.strokeStyle = "rgba(145, 118, 86, 0.14)";
       ctx.lineWidth = 1.5;
       for (let ly = 292; ly < sheetBottom - 70; ly += 52) {
@@ -2376,7 +2407,6 @@
         ctx.stroke();
       }
 
-      // Faint terracotta left margin line
       ctx.strokeStyle = "rgba(176, 98, 86, 0.2)";
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -2423,7 +2453,6 @@
       ctx.font = `600 44px ${handFont}`;
       ctx.fillText(`— ${getLetterSignature()}`, padX, sheetBottom - 74);
 
-      // Crimson wax seal on lower-right of exported parchment
       const sealX = sheetRight - 96;
       const sealY = sheetBottom - 88;
       ctx.save();
@@ -2445,7 +2474,6 @@
       ctx.restore();
       ctx.restore();
 
-      // Kraft washi tape holding top edge of sheet
       ctx.save();
       ctx.translate(width / 2, sheetTop + 4);
       ctx.rotate(-0.025);
@@ -2476,7 +2504,6 @@
 
   $("saveLetterPngBtn").addEventListener("click", exportLetterAsPng);
 
-  // Scene 8: Ending
   let endSlideIdx = 0;
   let endSlideTimer = null;
 
@@ -2541,7 +2568,6 @@
     goToScene("pin");
   });
 
-  // ---------- INIT & OPTIONAL ?scene= SHORTCUT ----------
   hydrateContent();
 
   const params = new URLSearchParams(window.location.search);
