@@ -3253,3 +3253,11 @@ body[data-ambient="blackout"] .stage-frame {
     opacity: 0.45;
   }
 }
+
+/* Smaller string lights on wide screens */
+@media (min-aspect-ratio: 1/1) {
+  .overhead-svg {
+    max-width: 490px;
+    height: 61px;
+  }
+}
