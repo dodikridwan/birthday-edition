@@ -2,7 +2,7 @@ window.BIRTHDAY_CONFIG = {
   // PIN SHA-256 hash (edit di assets/pin/pin.js)
   pinHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
 
-  // Nama target (override lewat assets/nama.js)
+  // Profil penerima (override lewat assets/nama.js)
   recipient: {
     name: "Daisy",
     fullName: "Daisy Astoria",
@@ -31,7 +31,7 @@ window.BIRTHDAY_CONFIG = {
     pinHint: "",
     pinError: "Kode belum cocok, coba lagi.",
     darkGreeting: "Happy birthday, sweetheart!",
-    darkNote: "kinda dark in here",
+    darkNote: "kinda dark in here, huh babe?",
     darkSub: "give that cord a little pull to light the room up.",
     darkAgainNote: "kinda dark in here, huh babe?",
     darkAgainSub: "give that cord a little pull to light the room up.",
@@ -55,33 +55,33 @@ window.BIRTHDAY_CONFIG = {
     {
       type: "image",
       src: "assets/img/img1.jpg",
-      alt: " " ,
-      caption: " ",
+      alt: "Meja kayu dengan dua cangkir kopi dan lilin menyala",
+      caption: "Obrolan sore yang tidak pernah terburu-buru.",
     },
     {
       type: "image",
       src: "assets/img/img2.jpg",
-      alt: " ",
-      caption: " ",
+      alt: "Vas keramik dengan bunga putih di dekat jendela",
+      caption: "Cahaya pagi dan hari-hari yang tenang.",
     },
     {
       type: "image",
       src: "assets/img/img3.jpg",
-      alt: " ",
-      caption: " ",
+      alt: "Kue ulang tahun minimalis di atas piring keramik",
+      caption: "Satu hari khusus untuk merayakan kehadiranmu.",
     },
     {
       type: "image",
       src: "assets/img/img4.jpg",
-      alt: " ",
-      caption: " ",
+      alt: "Bayangan dedaunan lembut di dinding hangat",
+      caption: "Semoga langkahmu ke depan selalu terasa ringan.",
     },
     {
       type: "video",
-      enabled: true,
+      enabled: false,
       src: "assets/video/vid1.mp4",
       poster: "assets/img/img1.jpg",
-      caption: " ",
+      caption: "Potongan video singkat yang selalu ingin diulang.",
     },
   ],
 
@@ -130,6 +130,6 @@ window.BIRTHDAY_CONFIG = {
   },
 
   ending: {
-    note: "Thankyou udah rayain bareng aku. Anyway satu cahaya kecil tetap menyala untukmu, ya",
+    note: "Thankyou udah rayain bareng aku. Anyway satu lilin kecil tetap menyala untukmu, ya",
   },
 };
