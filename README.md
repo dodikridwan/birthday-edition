@@ -1,8 +1,14 @@
+<div align="center">
+
 # Birthday Edition
 
 ![Birthday Edition Preview](./assets/preview.jpg)
 
-A full-screen, 8-scene interactive birthday web experience built with plain HTML, CSS, and JavaScript. No frameworks or build step, just static files ready for GitHub Pages, Vercel, or Cloudflare Workers.
+Say happy birthday to someone special in a special way.
+
+[preview](https://birthday-edition-daisy.rootquarterlys.workers.dev/) &nbsp;·&nbsp; [support](https://trakteer.id/dodikridwan/tip)
+
+</div>
 
 ## Scenes
 
@@ -87,7 +93,7 @@ Edit the lines shown before (`dark`) and after (`lit`) the pull cord is tugged. 
 window.SCENE2_CONFIG = {
   dark: {
     greeting: "Happy birthday, sweetheart!",
-    line1: "kinda dark in here, huh babe?",
+    line1: "kinda dark in here",
     line2: "give that cord a little pull to light the room up.",
   },
   lit: {
