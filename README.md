@@ -2,18 +2,18 @@
 
 ![Birthday Edition Preview](./assets/preview.jpg)
 
-A full-screen, 8-scene interactive birthday web experience built with plain HTML, CSS, and JavaScript. No frameworks, no build step—just static files ready for GitHub Pages, Vercel, or Cloudflare Workers.
+A full-screen, 8-scene interactive birthday web experience built with plain HTML, CSS, and JavaScript. No frameworks or build step, just static files ready for GitHub Pages, Vercel, or Cloudflare Workers.
 
 ## Scenes
 
-1. **4-Digit PIN** — Works with on-screen keypad, touch, or physical keyboard input.
-2. **Pull-Cord Room Lights** — Live local clock, physics-based right-side pull cord, and randomized multi-bulb filament flicker.
-3. **Vinyl Player (Track A)** — Animated tonearm drop that starts background audio.
-4. **Memory Gallery** — Displays 2–5 photos and an optional video clip with analog film grain and typewriter captions.
-5. **Birthday Cake & 5 Candles** — Strike a match to light all five candles, pause for a 10-second wish, then blow them out by holding the button or using your microphone. Transitions into Track B once extinguished.
-6. **Celebration Moment** — Birthday greeting with the cake and the exact timestamp the wish was made.
-7. **Handwritten Letter Stack** — Up to 8 customizable torn-paper sheets, plus a full-letter reader and PNG export.
-8. **Closing Keepsake** — Single glowing candle over a fading photo backdrop, with options to save the letter, relight the candles, or replay from the start.
+1. **4-Digit PIN**: Works with on-screen keypad, touch, or physical keyboard input.
+2. **Pull-Cord Room Lights**: Live local clock, physics-based right-side pull cord, and randomized multi-bulb filament flicker.
+3. **Vinyl Player (Track A)**: Animated tonearm drop that starts background audio.
+4. **Memory Gallery**: Displays 2 to 5 photos and an optional view-only video clip with analog film grain and typewriter captions.
+5. **Birthday Cake & 5 Candles**: Strike a match to light all five candles, pause for a 10-second wish, then blow them out by holding the button or using your microphone. Transitions into Track B once extinguished.
+6. **Celebration Moment**: Birthday greeting with the cake and the exact timestamp the wish was made.
+7. **Handwritten Letter Stack**: Up to 8 customizable torn-paper sheets, plus a full-letter reader and PNG export.
+8. **Closing Keepsake**: Single glowing candle over a fading photo backdrop, with options to save the letter, relight the candles, or replay from the start.
 
 ## Project Structure
 
@@ -58,17 +58,26 @@ window.TARGET_PROFILE = {
 
 ### 2. PIN Code (`assets/pin/pin.js`)
 
-Change `code` to any 4-digit string (such as a birth date like `"1111"`):
+The PIN is stored as a SHA-256 hash (`codeHash`) so the digits are not exposed in plain text when viewing source files. The default hash matches `1234`.
 
 ```js
 window.PIN_CONFIG = {
-  code: "1234",
+  codeHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
   eyebrow: "KHUSUS UNTUKMU",
   prompt: "Masukkan 4 digit kode rahasia",
   hint: "",
   errorMessage: "Kode belum cocok, coba lagi.",
 };
 ```
+
+To generate a SHA-256 hash for your own 4-digit PIN (for example `1111`), run this in PowerShell:
+
+```powershell
+$bytes = [System.Text.Encoding]::UTF8.GetBytes("1111")
+([System.Security.Cryptography.SHA256]::Create().ComputeHash($bytes) | ForEach-Object { $_.ToString("x2") }) -join ""
+```
+
+Paste the resulting 64-character string into `codeHash` in both `assets/pin/pin.js` and `config.js` (`pinHash`). If you prefer a plain PIN instead, remove `codeHash` and set `code: "1111"`.
 
 ### 3. Scene 2 Text (`assets/halaman2.js`)
 
@@ -78,7 +87,7 @@ Edit the lines shown before (`dark`) and after (`lit`) the pull cord is tugged. 
 window.SCENE2_CONFIG = {
   dark: {
     greeting: "Happy birthday, sweetheart!",
-    line1: "kinda dark in here, huh babe?",
+    line1: "kinda dark in here",
     line2: "give that cord a little pull to light the room up.",
   },
   lit: {
@@ -131,10 +140,10 @@ Because everything is plain static files, no build step or bundler configuration
 
 1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com) and open **Workers & Pages**.
 2. Click **Create** > **Import a repository**, then select your GitHub repo.
-3. Leave **Build command** empty and set **Deploy command** to:
+3. Leave **Build command** empty, turn off **Enable Preview builds** (or set Preview command to `npx wrangler versions upload --name birthday-edition --assets=. --compatibility-date=2026-01-01`), and set **Deploy command** to:
 
 ```bash
-npx wrangler deploy --assets=. --compatibility-date=2026-01-01
+npx wrangler deploy --name birthday-edition --assets=. --compatibility-date=2026-01-01
 ```
 
 4. Click **Save and Deploy**.
@@ -147,11 +156,11 @@ npx wrangler deploy --assets=. --name birthday-edition --compatibility-date=2026
 
 ## Built With
 
-- **HTML5, CSS3 & Vanilla JavaScript** — Zero dependencies, no bundler required
-- **Web Audio API** — Synthesized piano/celesta fallback, sound effects, and microphone blow detection
-- **HTML5 Canvas 2D** — Confetti, matchbox sparks, and high-resolution PNG letter export
-- **Inline SVG** — Fairy lights, pendulum pull-cord animation, vinyl player, and 5-candle cake
-- **[Caveat](https://fonts.google.com/specimen/Caveat)** — Google Font for handwritten letter pages
+- **HTML5, CSS3 & Vanilla JavaScript**: Zero dependencies, no bundler required
+- **Web Audio API**: Custom MP3 playback, synthesized piano/celesta fallback, sound effects, and microphone blow detection
+- **HTML5 Canvas 2D**: Confetti, matchbox sparks, and high-resolution PNG letter export
+- **Inline SVG**: Fairy lights, pendulum pull-cord animation, vinyl player, and 5-candle cake
+- **[Caveat](https://fonts.google.com/specimen/Caveat)**: Google Font for handwritten letter pages
 
 ## Contributing
 
