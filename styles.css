@@ -2587,13 +2587,17 @@ body[data-ambient="blackout"] .stage-frame {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 6px;
   padding-bottom: 8px;
 }
 
 .keepsake-candle {
   margin-top: auto;
-  margin-bottom: 4px;
+  margin-bottom: -14px;
+}
+
+.keepsake-candle svg {
+  display: block;
 }
 
 .end-flame {
@@ -2975,6 +2979,12 @@ body[data-ambient="blackout"] .stage-frame {
   }
 }
 
+@media (max-width: 899px) {
+  .desktop-br {
+    display: none;
+  }
+}
+
 @media (min-width: 900px) {
   .top-bar {
     padding: 20px 36px 12px;
@@ -2986,6 +2996,16 @@ body[data-ambient="blackout"] .stage-frame {
 
   .scene[data-scene="end"] {
     padding-bottom: 0;
+  }
+
+  .end-copy-block {
+    max-width: 620px;
+  }
+
+  #endTitle,
+  .end-note-copy {
+    max-width: none;
+    text-wrap: initial;
   }
 
   .overhead-svg {
