@@ -24,7 +24,7 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
   --font-serif: "New York", ui-serif, "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-mono: "Courier New", ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
   --font-hand: "Caveat", "Bradley Hand", "Segoe Print", "Snell Roundhand", cursive;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -2568,11 +2568,15 @@ body[data-ambient="blackout"] .stage-frame {
     linear-gradient(180deg, rgba(18, 16, 15, 0.14) 0%, rgba(18, 16, 15, 0.28) 48%, rgba(18, 16, 15, 0.94) 76%, #131211 100%);
 }
 
+.scene[data-scene="end"] {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
 .scene-body--ending {
   justify-content: flex-end;
-  gap: 20px;
-  padding-top: 78px;
-  padding-bottom: 14px;
+  gap: 18px;
+  padding-top: 74px;
+  padding-bottom: 16px;
 }
 
 .end-centerpiece {
@@ -2646,6 +2650,29 @@ body[data-ambient="blackout"] .stage-frame {
 
 .dot-sep {
   color: var(--text-muted);
+}
+
+.end-footer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 10px;
+  border-top: 1px solid rgba(245, 240, 232, 0.08);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgba(245, 240, 232, 0.42);
+}
+
+.end-footer-left,
+.end-footer-right {
+  white-space: nowrap;
 }
 
 /* Full letter modal */
@@ -2957,6 +2984,10 @@ body[data-ambient="blackout"] .stage-frame {
     padding: 64px 48px 36px;
   }
 
+  .scene[data-scene="end"] {
+    padding-bottom: 0;
+  }
+
   .overhead-svg {
     max-width: 980px;
     height: 122px;
@@ -3090,6 +3121,10 @@ body[data-ambient="blackout"] .stage-frame {
   .scene {
     padding-top: calc(46px + env(safe-area-inset-top));
     padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .scene[data-scene="end"] {
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   .scene-body--under-bulbs {
