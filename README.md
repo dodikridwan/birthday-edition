@@ -87,7 +87,7 @@ Edit the lines shown before (`dark`) and after (`lit`) the pull cord is tugged. 
 window.SCENE2_CONFIG = {
   dark: {
     greeting: "Happy birthday, sweetheart!",
-    line1: "kinda dark in here",
+    line1: "kinda dark in here, huh babe?",
     line2: "give that cord a little pull to light the room up.",
   },
   lit: {
@@ -160,7 +160,7 @@ npx wrangler deploy --assets=. --name birthday-edition --compatibility-date=2026
 - **Web Audio API**: Custom MP3 playback, synthesized piano/celesta fallback, sound effects, and microphone blow detection
 - **HTML5 Canvas 2D**: Confetti, matchbox sparks, and high-resolution PNG letter export
 - **Inline SVG**: Fairy lights, pendulum pull-cord animation, vinyl player, and 5-candle cake
-- **[Caveat](https://fonts.google.com/specimen/Caveat)**: Google Font for handwritten letter pages
+- **[Caveat](https://fonts.google.com/specimen/Caveat)** & **[IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)**: Google Fonts for handwritten letter pages and typewriter copy
 
 ## Contributing
 
