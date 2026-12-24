@@ -1,8 +1,8 @@
 window.BIRTHDAY_CONFIG = {
-  // PIN default 4 digit — untuk mengubah PIN dengan cepat, edit file: assets/pin/pin.js
-  pin: "1234",
+  // PIN SHA-256 hash (edit di assets/pin/pin.js)
+  pinHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
 
-  // Identitas penerima & pengirim (untuk mengubah cepat, edit file: assets/nama.js)
+  // Nama target (override lewat assets/nama.js)
   recipient: {
     name: "Daisy",
     fullName: "Daisy Astoria",
@@ -11,19 +11,13 @@ window.BIRTHDAY_CONFIG = {
     from: "Seseorang yang selalu mendoakanmu",
   },
 
-  // Sistem 2 Lagu (taruh file di folder assets/music/):
-  // - trackA: diputar saat Vinyl menyala (Babak 3–5) lalu memudar hening saat Make a Wish.
-  // - trackB: mulai mengalun perlahan setelah lilin ditiup (Babak 6–8).
-  // Nama file acuan: "assets/music/song1.mp3" & "assets/music/song2.mp3"
-  // Jika src dibiarkan kosong (""), dua komposisi tenang bawaan (Web Audio) otomatis aktif.
+  // Kosongkan src untuk memakai fallback Web Audio
   audio: {
     trackA: {
-      // Contoh: "assets/music/song1.mp3"
       src: "assets/music/song1.mp3",
       title: "Untuk Hari Lahirmu",
     },
     trackB: {
-      // Contoh: "assets/music/song2.mp3"
       src: "assets/music/song2.mp3",
       title: "Harapan Baru",
     },
@@ -31,14 +25,13 @@ window.BIRTHDAY_CONFIG = {
     volume: 0.45,
   },
 
-  // Teks Babak 1 (PIN) & Babak 2 (Lampu)
   intro: {
     pinEyebrow: "KHUSUS UNTUKMU",
     pinPrompt: "Masukkan 4 digit kode rahasia",
     pinHint: "",
     pinError: "Kode belum cocok, coba lagi.",
     darkGreeting: "Happy birthday, sweetheart!",
-    darkNote: "kinda dark in here, huh babe?",
+    darkNote: "kinda dark in here",
     darkSub: "give that cord a little pull to light the room up.",
     darkAgainNote: "kinda dark in here, huh babe?",
     darkAgainSub: "give that cord a little pull to light the room up.",
@@ -48,7 +41,6 @@ window.BIRTHDAY_CONFIG = {
     litButtonLabel: "Click here, babe",
   },
 
-  // Teks Babak 3 (Vinyl Player)
   vinyl: {
     eyebrow: "",
     headline: "",
@@ -58,15 +50,12 @@ window.BIRTHDAY_CONFIG = {
     playingSub: "(It's your song today, baby)",
   },
 
-  // Babak 4: Galeri Proyektor (minimum 2 foto, maksimum 5 foto + 1 video opsional)
-  // Folder foto: assets/img/ (img1.jpg, img2.jpg, dst.)
-  // Folder video: assets/video/ (vid1.mp4)
-  // Edit `caption` pada setiap foto maupun video untuk mengubah keterangannya.
+  // Galeri: 2-5 foto (assets/img/) + 1 video opsional (assets/video/vid1.mp4)
   media: [
     {
       type: "image",
       src: "assets/img/img1.jpg",
-      alt: " ",
+      alt: " " ,
       caption: " ",
     },
     {
@@ -89,7 +78,6 @@ window.BIRTHDAY_CONFIG = {
     },
     {
       type: "video",
-      // Ubah enabled menjadi true setelah kamu menaruh file video di assets/video/vid1.mp4
       enabled: true,
       src: "assets/video/vid1.mp4",
       poster: "assets/img/img1.jpg",
@@ -97,7 +85,6 @@ window.BIRTHDAY_CONFIG = {
     },
   ],
 
-  // Babak 5: Ritual Kue, Korek & 5 Lilin
   cake: {
     idlePrompt: "Nyalakan lilin nya dulu, arahkan ke lilin supaya lilin nya nyala lalu kamu make a wish",
     lightingPrompt: "Arahkan api korek ke setiap sumbu lilin, atau ketuk lilin langsung.",
@@ -108,14 +95,13 @@ window.BIRTHDAY_CONFIG = {
     blowSub: "Tahan tombol di bawah, atau aktifkan mikrofon lalu tiup ke layar.",
   },
 
-  // Babak 6: Momen Puncak
   peak: {
     eyebrow: "",
     wishPrefix: "Harapan dibuat pukul",
     wishSuffix: "Jangan bilang siapa-siapa.",
   },
 
-  // Babak 7: Tumpukan Kartu Surat (bisa dibalik satu per satu & disimpan sebagai gambar PNG)
+  // Override lembar surat lewat assets/surat/surat.js
   letter: {
     title: "Untukmu",
     date: "11 November 2026",
@@ -143,7 +129,6 @@ window.BIRTHDAY_CONFIG = {
     ],
   },
 
-  // Babak 8: Penutup
   ending: {
     note: "Thankyou udah rayain bareng aku. Anyway satu cahaya kecil tetap menyala untukmu, ya",
   },
